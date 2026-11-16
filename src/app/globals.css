@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+/*
+ * Identidade visual Marga Muller Chocolats
+ * Os tokens abaixo viram utilitários do Tailwind: bg-cacau-900, text-creme, border-borda...
+ */
+@theme {
+  /* Tons de chocolate */
+  --color-cacau-50: #f8f3f0;
+  --color-cacau-100: #eee2db;
+  --color-cacau-200: #dcc3b5;
+  --color-cacau-300: #c29d88;
+  --color-cacau-400: #a3755d;
+  --color-cacau-500: #865841;
+  --color-cacau-600: #6c4332;
+  --color-cacau-700: #533327;
+  --color-cacau-800: #3d251c;
+  --color-cacau-900: #2a1912;
+  --color-cacau-950: #1a0f0a;
+
+  /* Acentos */
+  --color-dourado: #b8893b;
+  --color-dourado-escuro: #96702f;
+  --color-creme: #fbf6f0;
+  --color-borda: #e8dcd3;
+
+  /* Movimento: ease-suave e animate-* viram utilitários (ex.: animate-surgir) */
+  --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-surgir: surgir 0.8s var(--ease-suave) both;
+  --animate-aparecer: aparecer 0.9s var(--ease-suave) both;
+  --animate-flutuar: flutuar 7s ease-in-out infinite;
+  --animate-brilhar: brilhar 6s ease-in-out infinite;
+  --animate-cintilar: cintilar 3s ease-in-out infinite;
+  --animate-letreiro: letreiro 45s linear infinite;
+  --animate-toast-entra: toast-entra 0.45s var(--ease-suave) both;
+  --animate-toast-sai: toast-sai 0.2s ease-in both;
+  --animate-desenhar: desenhar 0.45s var(--ease-suave) 0.15s both;
+
+  @keyframes surgir {
+    from {
+      opacity: 0;
+      translate: 0 1.25rem;
+    }
+  }
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+      scale: 0.6;
+    }
+  }
+  @keyframes flutuar {
+    50% {
+      translate: 0 -0.75rem;
+    }
+  }
+  @keyframes brilhar {
+    50% {
+      opacity: 0.5;
+      scale: 1.1;
+    }
+  }
+  @keyframes cintilar {
+    0%,
+    100% {
+      opacity: 0;
+      scale: 0.4;
+    }
+    50% {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+  @keyframes letreiro {
+    to {
+      translate: -50% 0;
+    }
+  }
+  @keyframes toast-entra {
+    from {
+      opacity: 0;
+      translate: 0 1rem;
+      scale: 0.96;
+    }
+  }
+  @keyframes toast-sai {
+    to {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+  @keyframes desenhar {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+/* Fontes carregadas em src/app/layout.tsx via next/font: font-sans e font-display */
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-playfair);
+}
+
+/* Ilustração de trufa (usada enquanto não há fotos): bg-trufa */
+@utility bg-trufa {
+  background-image: radial-gradient(
+    circle at 35% 30%,
+    var(--color-cacau-400),
+    var(--color-cacau-800) 55%,
+    var(--color-cacau-950)
+  );
+}
+
+body {
+  background: var(--color-creme);
+  color: var(--color-cacau-900);
+}
+
+/* Rolagem suave para âncoras (#trufas...). O atributo data-scroll-behavior no <html>
+   faz o Next desligá-la durante a troca de página, para a nova página abrir no topo. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ── Cabeçalho ganha sombra ao rolar a página (sem JavaScript) ──────────── */
+@supports (animation-timeline: scroll()) {
+  .cabecalho-rolagem {
+    animation: cabecalho-sombra linear both;
+    animation-timeline: scroll();
+    animation-range: 0 6rem;
+  }
+}
+@keyframes cabecalho-sombra {
+  to {
+    box-shadow: 0 12px 30px -20px color-mix(in oklab, var(--color-cacau-950) 50%, transparent);
+  }
+}
+
+/* ── Conteúdo que surge ao rolar (<Reveal>) ─────────────────────────────── */
+/* Só esconde quando há JavaScript para revelar depois. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 0.8s var(--ease-suave) var(--reveal-delay, 0ms),
+      translate 0.8s var(--ease-suave) var(--reveal-delay, 0ms);
+  }
+  [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+/* ── Modal (<dialog>): sobe do rodapé no celular, aparece no centro no computador ── */
+.modal {
+  opacity: 0;
+  translate: 0 1.5rem;
+  transition:
+    opacity 0.25s ease,
+    translate 0.45s var(--ease-suave),
+    overlay 0.45s allow-discrete,
+    display 0.45s allow-discrete;
+}
+.modal[open] {
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  .modal[open] {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+@media (width < 40rem) {
+  .modal {
+    translate: 0 100%;
+  }
+  .modal[open] {
+    translate: 0 0;
+  }
+  @starting-style {
+    .modal[open] {
+      translate: 0 100%;
+    }
+  }
+}
+.modal::backdrop {
+  background-color: transparent;
+  transition:
+    background-color 0.3s ease,
+    overlay 0.45s allow-discrete,
+    display 0.45s allow-discrete;
+}
+.modal[open]::backdrop {
+  background-color: color-mix(in oklab, var(--color-cacau-950) 55%, transparent);
+}
+@starting-style {
+  .modal[open]::backdrop {
+    background-color: transparent;
+  }
+}
+/* Trava a rolagem da página enquanto o modal está aberto. */
+html:has(.modal[open]) {
+  overflow: hidden;
+}
+
+/* ── Transições entre páginas (React <ViewTransition>, ver PageTransition) ── */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(.pagina-sai) {
+  animation: 0.15s ease-in both pagina-sai;
+}
+::view-transition-new(.pagina-entra) {
+  animation: 0.45s var(--ease-suave) 0.1s both pagina-entra;
+}
+/* Foto do produto "cresce" do card para a página do produto. */
+::view-transition-group(.morph) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease-suave);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: desfocar;
+}
+@keyframes pagina-sai {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes pagina-entra {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+@keyframes desfocar {
+  30% {
+    filter: blur(3px);
+  }
+}
+
+/* ── Quem pede menos movimento no sistema não vê animações ──────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

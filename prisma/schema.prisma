@@ -1,0 +1,56 @@
+// Schema do banco (PostgreSQL no Supabase).
+// Depois de alterar este arquivo: `pnpm db:migrate` para criar uma nova migration.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Categorias do catálogo (Trufas, Bombons, Barras, Presentes...).
+model Category {
+  id          Int       @id @default(autoincrement())
+  /// Usado na URL e nos links (ex.: "trufas").
+  slug        String    @unique
+  name        String
+  description String    @default("")
+  /// Ordem de exibição no site (menor aparece primeiro).
+  position    Int       @default(0)
+  products    Product[]
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @default(now()) @updatedAt @map("updated_at")
+
+  @@map("categories")
+}
+
+model Product {
+  id               Int      @id @default(autoincrement())
+  /// Usado na URL do produto (ex.: "trufa-tradicional").
+  slug             String   @unique
+  name             String
+  /// Frase curta exibida no card do produto.
+  shortDescription String   @default("") @map("short_description")
+  description      String   @default("")
+  /// Preço em centavos (650 = R$ 6,50).
+  priceInCents     Int      @map("price_in_cents")
+  /// Peso, quantidade ou tamanho (ex.: "Caixa com 6 unidades · 90 g").
+  details          String?
+  /// Caminho em /public ou URL da imagem (ex.: Supabase Storage).
+  image            String?
+  /// Aparece em "Mais pedidos" na página inicial.
+  featured         Boolean  @default(false)
+  /// Produtos indisponíveis não aparecem no site.
+  available        Boolean  @default(true)
+  /// Ordem de exibição dentro da categoria (menor aparece primeiro).
+  position         Int      @default(0)
+  categoryId       Int      @map("category_id")
+  category         Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @default(now()) @updatedAt @map("updated_at")
+
+  @@index([categoryId])
+  @@map("products")
+}
