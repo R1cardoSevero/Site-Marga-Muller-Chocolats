@@ -24,10 +24,18 @@
   --color-creme: #fbf6f0;
   --color-borda: #e8dcd3;
 
+  /* Bolinha do selo nos cards (cor conforme o texto do selo, ver product-card.tsx) */
+  --color-nota-amargo: #3b2218;
+  --color-nota-cafe: #6f4a2e;
+  --color-nota-leite: #a86f3d;
+  --color-nota-branco: #e2ae2a;
+  --color-nota-fruta: #c4473f;
+
   /* Movimento: ease-suave e animate-* viram utilitários (ex.: animate-surgir) */
   --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-surgir: surgir 0.8s var(--ease-suave) both;
   --animate-aparecer: aparecer 0.9s var(--ease-suave) both;
+  --animate-brotar: aparecer 0.3s var(--ease-suave) both;
   --animate-flutuar: flutuar 7s ease-in-out infinite;
   --animate-brilhar: brilhar 6s ease-in-out infinite;
   --animate-cintilar: cintilar 3s ease-in-out infinite;
@@ -206,6 +214,81 @@ body {
 /* Trava a rolagem da página enquanto o modal está aberto. */
 html:has(.modal[open]) {
   overflow: hidden;
+}
+
+/* ── Barra "Ver sacola" (celular, CartBar): rodapé, avisos e a flecha de voltar
+   ao topo sobem para não ficarem atrás dela ── */
+@media (width < 40rem) {
+  body:has([data-barra-sacola]) footer {
+    padding-bottom: 5.5rem;
+  }
+  body:has([data-barra-sacola]) [data-toaster] {
+    bottom: 4.5rem;
+  }
+  /* Altura da barra (3.5rem) + 0.75rem de folga acima dela. */
+  body:has([data-barra-sacola]) [data-voltar-topo] {
+    bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4.25rem);
+  }
+}
+
+/* ── Faixa de preço: dois <input type="range"> sobrepostos (PriceRange) ──── */
+/* O trilho é desenhado por divs atrás; os inputs só mostram as alças, e só elas
+   recebem o toque/clique (pointer-events), para uma alça não bloquear a outra. */
+.faixa {
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+.faixa::-webkit-slider-runnable-track {
+  height: 1.5rem;
+  background: transparent;
+}
+.faixa::-moz-range-track {
+  height: 1.5rem;
+  background: transparent;
+}
+.faixa::-webkit-slider-thumb {
+  appearance: none;
+  pointer-events: auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  border: 2px solid var(--color-cacau-900);
+  background: var(--color-creme);
+  box-shadow: 0 2px 8px color-mix(in oklab, var(--color-cacau-950) 25%, transparent);
+  cursor: grab;
+  transition: scale 0.2s var(--ease-suave);
+}
+.faixa::-moz-range-thumb {
+  pointer-events: auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  box-sizing: border-box;
+  border-radius: 9999px;
+  border: 2px solid var(--color-cacau-900);
+  background: var(--color-creme);
+  box-shadow: 0 2px 8px color-mix(in oklab, var(--color-cacau-950) 25%, transparent);
+  cursor: grab;
+  transition: scale 0.2s var(--ease-suave);
+}
+.faixa:active::-webkit-slider-thumb {
+  cursor: grabbing;
+  scale: 1.12;
+}
+.faixa:active::-moz-range-thumb {
+  cursor: grabbing;
+  scale: 1.12;
+}
+.faixa:focus-visible {
+  outline: none;
+}
+.faixa:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-dourado);
+  outline-offset: 2px;
+}
+.faixa:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--color-dourado);
+  outline-offset: 2px;
 }
 
 /* ── Transições entre páginas (React <ViewTransition>, ver PageTransition) ── */

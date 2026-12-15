@@ -125,7 +125,7 @@ export default async function HomePage() {
             {categories.map((category, index) => (
               <Reveal key={category.slug} delay={index * 80} className="flex">
                 <Link
-                  href={`/produtos#${category.slug}`}
+                  href={`/produtos?categoria=${category.slug}`}
                   className="group flex-1 rounded-2xl border border-borda bg-white p-6 transition duration-300 ease-suave hover:-translate-y-1 hover:border-cacau-300 hover:shadow-xl hover:shadow-cacau-900/10 active:translate-y-0"
                 >
                   <h3 className="font-display text-xl text-cacau-950">{category.name}</h3>
@@ -194,7 +194,7 @@ export default async function HomePage() {
                 Monte uma caixa com os sabores preferidos de quem você ama — perfeita para
                 aniversários, datas especiais ou só para adoçar o dia.
               </p>
-              <ButtonLink href="/produtos#presentes" className="relative mt-8" size="lg">
+              <ButtonLink href="/produtos?categoria=presentes" className="relative mt-8" size="lg">
                 Ver caixas para presente
               </ButtonLink>
             </div>

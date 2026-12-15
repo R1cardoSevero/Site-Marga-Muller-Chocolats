@@ -5,39 +5,40 @@ import { cn } from "@/lib/cn";
 import type { Product } from "@/types/product";
 
 /**
- * Foto do produto. Enquanto não houver fotos reais, mostra uma ilustração
- * (desenho de trufa para trufas/bombons; um bloco de chocolate para os demais).
+ * Foto do produto (Supabase Storage, veja src/lib/storage.ts). Produtos sem foto
+ * mostram uma ilustração (desenho de trufa para trufas/bombons; um bloco de
+ * chocolate para os demais).
  *
+ * `preload`: carrega a foto antes das outras (use na imagem principal da página).
  * `morph`: a foto "cresce" do card até a página do produto ao navegar.
  * Use só onde o produto aparece uma vez na página (o nome precisa ser único).
+ * `rounded`: classes do canto arredondado (separado de `className` porque o cn()
+ * não resolve conflito entre classes do Tailwind).
  */
 export function ProductImage({
   product,
   sizes = "(min-width: 1024px) 25vw, 50vw",
-  priority = false,
+  preload = false,
   morph = false,
+  rounded = "rounded-2xl",
   className,
 }: {
   product: Pick<Product, "slug" | "name" | "image" | "category">;
   sizes?: string;
-  priority?: boolean;
+  preload?: boolean;
   morph?: boolean;
+  rounded?: string;
   className?: string;
 }) {
   const image = (
-    <div
-      className={cn(
-        "relative aspect-square overflow-hidden rounded-2xl bg-cacau-100",
-        className,
-      )}
-    >
+    <div className={cn("relative aspect-square overflow-hidden bg-cacau-100", rounded, className)}>
       {product.image ? (
         <Image
           src={product.image}
           alt={product.name}
           fill
           sizes={sizes}
-          priority={priority}
+          preload={preload}
           className="object-cover"
         />
       ) : (

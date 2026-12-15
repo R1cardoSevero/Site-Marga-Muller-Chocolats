@@ -21,7 +21,9 @@ export interface Product {
   priceInCents: number;
   /** Peso, quantidade ou tamanho (ex.: "Caixa com 6 unidades · 90 g"). */
   details?: string;
-  /** Caminho em /public ou URL externa. Sem imagem, exibimos um placeholder. */
+  /** Selo sobre a foto do card (ex.: "Meio amargo"). */
+  badge?: string;
+  /** URL pronta da foto (já resolvida por src/lib/storage.ts). Sem foto, exibimos um placeholder. */
   image?: string;
   featured: boolean;
 }

@@ -18,7 +18,12 @@ export function Logo() {
 
 export function Header() {
   return (
-    <header className="cabecalho-rolagem sticky top-0 z-40 border-b border-borda bg-creme/90 backdrop-blur">
+    // id="topo" + tabIndex -1: a flecha "voltar ao topo" (BackToTop) põe o foco aqui.
+    <header
+      id="topo"
+      tabIndex={-1}
+      className="cabecalho-rolagem sticky top-0 z-40 border-b border-borda bg-creme/90 outline-none backdrop-blur"
+    >
       <Container className="relative flex h-16 items-center justify-between gap-6 sm:h-20">
         <Logo />
 

@@ -13,7 +13,9 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
-    "db:studio": "prisma studio"
+    "db:storage": "prisma db execute --file prisma/storage.sql",
+    "db:studio": "prisma studio",
+    "fotos": "tsx scripts/fotos.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
@@ -31,6 +33,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "prisma": "7.10.1",
+    "sharp": "0.35.5",
     "tailwindcss": "4.3.3",
     "tsx": "4.23.15",
     "typescript": "^5"

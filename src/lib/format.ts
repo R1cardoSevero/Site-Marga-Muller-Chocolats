@@ -7,3 +7,14 @@ const currencyFormatter = new Intl.NumberFormat("pt-BR", {
 export function formatPrice(priceInCents: number) {
   return currencyFormatter.format(priceInCents / 100);
 }
+
+const wholeCurrencyFormatter = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+  maximumFractionDigits: 0,
+});
+
+/** Reais inteiros, sem centavos (usado nos filtros de preço: 10 → "R$ 10"). */
+export function formatWholeReais(reais: number) {
+  return wholeCurrencyFormatter.format(reais);
+}

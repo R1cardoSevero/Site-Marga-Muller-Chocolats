@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-21T00:25:13Z",
+  "title": "Design System: Marga Muller Chocolats",
+  "extensions": {
+    "colorMeta": {
+      "cacau-50": { "role": "neutral", "displayName": "Cacau em Pó", "tonalRamp": ["#1a0f0a", "#2a1912", "#3d251c", "#533327", "#6c4332", "#865841", "#a3755d", "#c29d88", "#dcc3b5", "#eee2db", "#f8f3f0"] },
+      "cacau-100": { "role": "neutral", "displayName": "Leite com Cacau", "tonalRamp": ["#1a0f0a", "#2a1912", "#3d251c", "#533327", "#6c4332", "#865841", "#a3755d", "#c29d88", "#dcc3b5", "#eee2db", "#f8f3f0"] },
+      "cacau-200": { "role": "neutral", "displayName": "Leite com Cacau (forte)", "tonalRamp": ["#1a0f0a", "#2a1912", "#3d251c", "#533327", "#6c4332", "#865841", "#a3755d", "#c29d88", "#dcc3b5", "#eee2db", "#f8f3f0"] },
+      "cacau-300": { "role": "neutral", "displayName": "Caramelo Claro", "tonalRamp": ["#1a0f0a", "#2a1912", "#3d251c", "#533327", "#6c4332", "#865841", "#a3755d", "#c29d88", "#dcc3b5", "#eee2db", "#f8f3f0"] },
+      "cacau-400": { "role": "neutral", "displayName": "Caramelo", "tonalRamp": ["#1a0f0a", "#2a1912", "#3d251c", "#533327", "#6c4332", "#865841", "#a3755d", "#c29d88", "#dcc3b5", "#eee2db", "#f8f3f0"] },
+      "cacau-500": { "role": "neutral", "displayName": "Chocolate ao Leite", "tonalRamp": ["#1a0f0a", "#2a1912", "#3d251c", "#533327", "#6c4332", "#865841", "#a3755d", "#c29d88", "#dcc3b5", "#eee2db", "#f8f3f0"] },
+      "cacau-600": { "role": "neutral", "displayName": "Chocolate Meio Amargo", "tonalRamp": ["#1a0f0a", "#2a1912", "#3d251c", "#533327", "#6c4332", "#865841", "#a3755d", "#c29d88", "#dcc3b5", "#eee2db", "#f8f3f0"] },
+      "cacau-700": { "role": "neutral", "displayName": "Chocolate Amargo", "tonalRamp": ["#1a0f0a", "#2a1912", "#3d251c", "#533327", "#6c4332", "#865841", "#a3755d", "#c29d88", "#dcc3b5", "#eee2db", "#f8f3f0"] },
+      "cacau-800": { "role": "primary", "displayName": "Ganache (hover)", "tonalRamp": ["#1a0f0a", "#2a1912", "#3d251c", "#533327", "#6c4332", "#865841", "#a3755d", "#c29d88", "#dcc3b5", "#eee2db", "#f8f3f0"] },
+      "cacau-900": { "role": "primary", "displayName": "Ganache", "tonalRamp": ["#1a0f0a", "#2a1912", "#3d251c", "#533327", "#6c4332", "#865841", "#a3755d", "#c29d88", "#dcc3b5", "#eee2db", "#f8f3f0"] },
+      "cacau-950": { "role": "primary", "displayName": "Ganache Amarga", "tonalRamp": ["#1a0f0a", "#2a1912", "#3d251c", "#533327", "#6c4332", "#865841", "#a3755d", "#c29d88", "#dcc3b5", "#eee2db", "#f8f3f0"] },
+      "dourado": { "role": "secondary", "displayName": "Forminha Dourada", "tonalRamp": ["#3a2a10", "#5a4219", "#7a5a23", "#96702f", "#b8893b", "#cfa660", "#e3c690", "#f4e6c8"] },
+      "dourado-escuro": { "role": "secondary", "displayName": "Ouro Velho", "tonalRamp": ["#3a2a10", "#5a4219", "#7a5a23", "#96702f", "#b8893b", "#cfa660", "#e3c690", "#f4e6c8"] },
+      "creme": { "role": "neutral", "displayName": "Papel Manteiga", "tonalRamp": ["#3b3127", "#5e5246", "#85776a", "#ab9d90", "#cfc3b7", "#e8dfd5", "#f4ede5", "#fbf6f0"] },
+      "borda": { "role": "neutral", "displayName": "Borda", "tonalRamp": ["#3d3129", "#62534a", "#8a7a6f", "#b0a196", "#cfc2b8", "#e8dcd3", "#f3ebe5", "#faf6f3"] },
+      "branco": { "role": "neutral", "displayName": "Branco", "tonalRamp": ["#2a1912", "#533327", "#865841", "#c29d88", "#dcc3b5", "#eee2db", "#f8f3f0", "#ffffff"] },
+      "nota-amargo": { "role": "tertiary", "displayName": "Nota Amargo", "tonalRamp": ["#1c0f0a", "#3b2218", "#5a3627", "#7b4d39", "#9e6a55", "#c2927f", "#dfbfb2", "#f3e6e0"] },
+      "nota-cafe": { "role": "tertiary", "displayName": "Nota Café", "tonalRamp": ["#24170d", "#3f2a19", "#5a3c24", "#6f4a2e", "#93684a", "#b78f72", "#d8bba5", "#f1e4da"] },
+      "nota-leite": { "role": "tertiary", "displayName": "Nota Leite", "tonalRamp": ["#352110", "#57381c", "#7d5229", "#a86f3d", "#c58f60", "#dbb08a", "#ecd2b8", "#f8ece0"] },
+      "nota-branco": { "role": "tertiary", "displayName": "Nota Chocolate Branco", "tonalRamp": ["#3d2d07", "#664b0c", "#946d12", "#c0901d", "#e2ae2a", "#ecc560", "#f4db98", "#fbf0d2"] },
+      "nota-fruta": { "role": "tertiary", "displayName": "Nota Fruta", "tonalRamp": ["#3d1210", "#64201c", "#8f2f29", "#c4473f", "#d46e66", "#e39790", "#f0c2bd", "#fae6e4"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Só o título do topo da página inicial; 2.25rem no celular, 3rem a partir de 640px, 3.75rem a partir de 1024px." },
+      "headline": { "displayName": "Headline", "purpose": "Título de cada página (2.25rem → 3rem). Títulos de seção usam 1.875rem → 2.25rem; títulos de categoria 2rem → 2.75rem com peso 500." },
+      "title": { "displayName": "Title", "purpose": "Nome do produto no card (1.0625rem no celular → 1.3125rem)." },
+      "body": { "displayName": "Body", "purpose": "Texto padrão; textos longos com entrelinha 1.625 e até ~42rem de largura." },
+      "body-sm": { "displayName": "Body small", "purpose": "Descrições de card, navegação, filtros e links de apoio." },
+      "label": { "displayName": "Label", "purpose": "Sobretítulos e letreiro, em maiúsculas espaçadas." },
+      "price": { "displayName": "Price", "purpose": "Preço no card, com algarismos tabulares (1rem no celular)." }
+    },
+    "shadows": [
+      { "name": "trufa-erguida", "value": "0 20px 25px -5px rgb(42 25 18 / 0.1), 0 8px 10px -6px rgb(42 25 18 / 0.1)", "purpose": "Hover de cards (produto, categoria, contato), junto com o card subindo 4px." },
+      { "name": "cabecalho-rolado", "value": "0 12px 30px -20px color-mix(in oklab, #1a0f0a 50%, transparent)", "purpose": "Surge no cabeçalho nos primeiros 6rem de rolagem (animation-timeline: scroll())." },
+      { "name": "flutuante", "value": "0 25px 50px -12px rgb(26 15 10 / 0.3)", "purpose": "Aviso, barra \"Ver sacola\" e modal: o que paira sobre a página." },
+      { "name": "selecionado", "value": "0 4px 6px -1px rgb(42 25 18 / 0.2), 0 2px 4px -2px rgb(42 25 18 / 0.2)", "purpose": "Opção de ordenação escolhida no modal de filtros." },
+      { "name": "selo", "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)", "purpose": "Selo branco sobre a foto do card (única sombra não tingida de cacau)." },
+      { "name": "alca-faixa", "value": "0 2px 8px color-mix(in oklab, #1a0f0a 25%, transparent)", "purpose": "Alças da faixa de preço." }
+    ],
+    "motion": [
+      { "name": "ease-suave", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Curva da casa para toda transição e entrada: sai rápido e desacelera devagar." },
+      { "name": "estado", "value": "200ms ease-suave", "purpose": "Mudança de cor e escala de botões, chips e controles." },
+      { "name": "card-hover", "value": "300ms ease-suave", "purpose": "Card subindo 4px e ganhando sombra." },
+      { "name": "foto-hover", "value": "700ms ease-suave", "purpose": "Foto do card crescendo 5% no hover." },
+      { "name": "surgir", "value": "surgir 0.8s ease-suave both", "purpose": "Entrada de textos e blocos (sobe 1.25rem e aparece); <Reveal> ao rolar usa 1.5rem e atraso escalonado." },
+      { "name": "aparecer", "value": "aparecer 0.9s ease-suave both", "purpose": "Entrada com escala a partir de 60% (trufas do topo); a versão de 0.3s (brotar) é usada no seletor − qtd +." },
+      { "name": "flutuar", "value": "flutuar 7s ease-in-out infinite", "purpose": "Trufas decorativas flutuando 0.75rem (6.5s a 8.5s por trufa)." },
+      { "name": "brilhar", "value": "brilhar 6s ease-in-out infinite", "purpose": "Halo dourado atrás das trufas do topo." },
+      { "name": "cintilar", "value": "cintilar 3s ease-in-out infinite", "purpose": "Faíscas douradas do topo." },
+      { "name": "letreiro", "value": "letreiro 45s linear infinite", "purpose": "Faixa de frases da marca; pausa no hover." },
+      { "name": "toast-entra", "value": "toast-entra 0.45s ease-suave both", "purpose": "Aviso e barra \"Ver sacola\" entrando (sobe 1rem, de 96% para 100%)." },
+      { "name": "toast-sai", "value": "toast-sai 0.2s ease-in both", "purpose": "Aviso e barra saindo." },
+      { "name": "desenhar", "value": "desenhar 0.45s ease-suave 0.15s both", "purpose": "Tique do aviso sendo desenhado." },
+      { "name": "pagina-entra", "value": "0.45s ease-suave 0.1s both pagina-entra", "purpose": "Troca de página (View Transition); a foto do produto cresce do card para a página." },
+      { "name": "reduzir-movimento", "value": "@media (prefers-reduced-motion: reduce)", "purpose": "Regra global em globals.css que zera animações e transições." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "contêiner", "value": "1152px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação padrão: Ganache com texto creme, em pílula.",
+      "html": "<button class='ds-btn-primary'>Ver produtos</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 2.75rem; padding: 0 1.5rem; border: 0; border-radius: 9999px; background: var(--color-cacau-900, #2a1912); color: var(--color-creme, #fbf6f0); font-family: Inter, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary:hover { background: var(--color-cacau-800, #3d251c); } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-dourado, #b8893b); outline-offset: 2px; }"
+    },
+    {
+      "name": "Botão de destaque",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "Forminha Dourada sobre fundo escuro; no máximo um por tela.",
+      "html": "<div class='ds-fundo-escuro'><button class='ds-btn-accent'>Ver produtos</button></div>",
+      "css": ".ds-fundo-escuro { display: inline-block; padding: 1.5rem; border-radius: 1rem; background: var(--color-cacau-950, #1a0f0a); } .ds-btn-accent { display: inline-flex; align-items: center; justify-content: center; height: 3rem; padding: 0 2rem; border: 0; border-radius: 9999px; background: var(--color-dourado, #b8893b); color: var(--color-cacau-950, #1a0f0a); font-family: Inter, system-ui, sans-serif; font-size: 1rem; font-weight: 500; cursor: pointer; transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-accent:hover { background: var(--color-dourado-escuro, #96702f); color: var(--color-creme, #fbf6f0); } .ds-btn-accent:active { transform: scale(0.97); } .ds-btn-accent:focus-visible { outline: 2px solid var(--color-dourado, #b8893b); outline-offset: 2px; }"
+    },
+    {
+      "name": "Botão contorno",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Ação secundária: borda Ganache que se enche no hover.",
+      "html": "<button class='ds-btn-outline'>Filtrar e ordenar</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; height: 2.75rem; padding: 0 1.5rem; border: 1px solid var(--color-cacau-900, #2a1912); border-radius: 9999px; background: transparent; color: var(--color-cacau-900, #2a1912); font-family: Inter, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-outline:hover { background: var(--color-cacau-900, #2a1912); color: var(--color-creme, #fbf6f0); } .ds-btn-outline:active { transform: scale(0.97); } .ds-btn-outline:focus-visible { outline: 2px solid var(--color-dourado, #b8893b); outline-offset: 2px; }"
+    },
+    {
+      "name": "Campo de busca",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Pílula branca com lupa; anel dourado suave no foco.",
+      "html": "<label class='ds-busca'><svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8'><circle cx='11' cy='11' r='6.5'/><path stroke-linecap='round' d='M20 20l-4.2-4.2'/></svg><input type='search' placeholder='Buscar sabor ou produto' aria-label='Buscar produtos'></label>",
+      "css": ".ds-busca { position: relative; display: block; width: 18rem; } .ds-busca svg { position: absolute; left: 0.875rem; top: 50%; width: 1.125rem; height: 1.125rem; transform: translateY(-50%); color: var(--color-cacau-400, #a3755d); pointer-events: none; } .ds-busca input { width: 100%; height: 2.75rem; padding: 0 1rem 0 2.5rem; border: 1px solid var(--color-borda, #e8dcd3); border-radius: 9999px; background: #fff; color: var(--color-cacau-900, #2a1912); font-family: Inter, system-ui, sans-serif; font-size: 0.875rem; transition: border-color 150ms ease; } .ds-busca input::placeholder { color: var(--color-cacau-400, #a3755d); } .ds-busca input:hover { border-color: var(--color-cacau-300, #c29d88); } .ds-busca input:focus { outline: none; border-color: var(--color-cacau-400, #a3755d); } .ds-busca input:focus-visible { box-shadow: 0 0 0 2px color-mix(in oklab, #b8893b 40%, transparent); }"
+    },
+    {
+      "name": "Chip de filtro",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Filtro ativo em pílula Ganache; some ao toque.",
+      "html": "<button class='ds-chip'>Trufas<svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2'><path stroke-linecap='round' d='M7 7l10 10M17 7L7 17'/></svg></button>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.375rem 0.625rem 0.375rem 0.875rem; border: 0; border-radius: 9999px; background: var(--color-cacau-900, #2a1912); color: var(--color-creme, #fbf6f0); font-family: Inter, system-ui, sans-serif; font-size: 0.875rem; cursor: pointer; transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-chip svg { width: 0.875rem; height: 0.875rem; opacity: 0.7; } .ds-chip:hover { background: var(--color-cacau-800, #3d251c); } .ds-chip:active { transform: scale(0.95); } .ds-chip:focus-visible { outline: 2px solid var(--color-dourado, #b8893b); outline-offset: 2px; }"
+    },
+    {
+      "name": "Cabeçalho",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "Logo em duas linhas, links discretos e a sacola com contador dourado.",
+      "html": "<header class='ds-header'><a class='ds-logo' href='#'><span class='ds-logo-nome'>Marga Muller</span><span class='ds-logo-sub'>Chocolats</span></a><nav><a href='#' aria-current='page'>Início</a><a href='#'>Produtos</a><a href='#'>Sobre</a><a href='#'>Contato</a></nav><a class='ds-sacola' href='#' aria-label='Carrinho'><svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6'><path stroke-linecap='round' stroke-linejoin='round' d='M6 7h12l-1 13H7L6 7zm3 0V5a3 3 0 0 1 6 0v2'/></svg><span class='ds-sacola-qtd'>3</span></a></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 5rem; padding: 0 2rem; border-bottom: 1px solid var(--color-borda, #e8dcd3); background: color-mix(in oklab, #fbf6f0 90%, transparent); backdrop-filter: blur(8px); } .ds-logo { display: flex; flex-direction: column; line-height: 1; text-decoration: none; } .ds-logo-nome { font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; color: var(--color-cacau-950, #1a0f0a); } .ds-logo-sub { margin-top: 0.25rem; font-family: Inter, system-ui, sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.35em; text-transform: uppercase; color: var(--color-dourado, #b8893b); } .ds-header nav { display: flex; gap: 2rem; } .ds-header nav a { font-family: Inter, system-ui, sans-serif; font-size: 0.875rem; color: var(--color-cacau-600, #6c4332); text-decoration: none; transition: color 150ms ease; } .ds-header nav a:hover, .ds-header nav a[aria-current='page'] { color: var(--color-cacau-950, #1a0f0a); } .ds-header a:focus-visible { outline: 2px solid var(--color-dourado, #b8893b); outline-offset: 2px; border-radius: 4px; } .ds-sacola { position: relative; display: flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 9999px; color: var(--color-cacau-900, #2a1912); } .ds-sacola:hover { background: var(--color-cacau-100, #eee2db); } .ds-sacola svg { width: 1.5rem; height: 1.5rem; } .ds-sacola-qtd { position: absolute; top: -2px; right: -2px; min-width: 1.25rem; padding: 0 0.25rem; border-radius: 9999px; background: var(--color-dourado, #b8893b); color: var(--color-cacau-950, #1a0f0a); font-family: Inter, system-ui, sans-serif; font-size: 11px; font-weight: 600; line-height: 1.25rem; text-align: center; }"
+    },
+    {
+      "name": "Card de Trufa",
+      "kind": "card",
+      "refersTo": "product-card",
+      "description": "Assinatura do site (design \"Cards de Trufas\"): foto com selo, nome em Playfair, divisória tracejada, preço tabular e botão Adicionar.",
+      "html": "<article class='ds-card'><div class='ds-card-foto'><span class='ds-card-trufa' aria-hidden='true'></span><span class='ds-card-selo'><span class='ds-card-nota'></span>Meio amargo</span></div><div class='ds-card-texto'><h3 class='ds-card-nome'><a href='#'>Trufa Tradicional</a></h3><p class='ds-card-desc'>Ganache de chocolate meio amargo.</p></div><div class='ds-card-rodape'><p class='ds-card-preco'><span>R$ 6,50</span><small>por unidade</small></p><button class='ds-card-add'><svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2'><path stroke-linecap='round' d='M12 5v14M5 12h14'/></svg>Adicionar</button></div></article>",
+      "css": ".ds-card { width: 16rem; padding: 0.625rem; border: 1px solid var(--color-borda, #e8dcd3); border-radius: 1.25rem; background: #fff; transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-card:hover { transform: translateY(-4px); border-color: var(--color-cacau-200, #dcc3b5); box-shadow: 0 20px 25px -5px rgb(42 25 18 / 0.1), 0 8px 10px -6px rgb(42 25 18 / 0.1); } .ds-card-foto { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1; overflow: hidden; border-radius: 0.875rem; background: var(--color-cacau-100, #eee2db); } .ds-card-trufa { width: 60%; height: 33%; border-radius: 0.75rem; background: radial-gradient(circle at 35% 30%, #a3755d, #3d251c 55%, #1a0f0a); box-shadow: 0 18px 30px -12px rgb(26 15 10 / 0.6); transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-card:hover .ds-card-trufa { transform: translateY(-6px) rotate(6deg); } .ds-card-selo { position: absolute; top: 0.625rem; left: 0.625rem; display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.375rem 0.625rem; border-radius: 9999px; background: rgb(255 255 255 / 0.95); color: var(--color-cacau-900, #2a1912); font-family: Inter, system-ui, sans-serif; font-size: 0.75rem; font-weight: 600; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); } .ds-card-nota { width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--color-nota-amargo, #3b2218); } .ds-card-texto { padding: 1rem 0.5rem 0; } .ds-card-nome { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.3125rem; font-weight: 500; line-height: 1.25; color: var(--color-cacau-950, #1a0f0a); } .ds-card-nome a { color: inherit; text-decoration: none; } .ds-card-nome a:focus-visible { outline: 2px solid var(--color-dourado, #b8893b); outline-offset: 2px; } .ds-card-desc { margin: 0.375rem 0 0; font-family: Inter, system-ui, sans-serif; font-size: 0.875rem; line-height: 1.625; color: var(--color-cacau-600, #6c4332); } .ds-card-rodape { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin: 1rem 0.5rem 0.375rem; padding-top: 0.875rem; border-top: 1px dashed var(--color-cacau-200, #dcc3b5); } .ds-card-preco { display: flex; flex-direction: column; margin: 0; font-family: Inter, system-ui, sans-serif; } .ds-card-preco span { font-size: 1.1875rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-cacau-950, #1a0f0a); } .ds-card-preco small { font-size: 0.75rem; color: var(--color-cacau-600, #6c4332); } .ds-card-add { display: inline-flex; align-items: center; gap: 0.5rem; height: 2.75rem; padding: 0 1.125rem 0 0.875rem; border: 0; border-radius: 9999px; background: var(--color-cacau-900, #2a1912); color: var(--color-creme, #fbf6f0); font-family: Inter, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-card-add svg { width: 1rem; height: 1rem; } .ds-card-add:hover { background: var(--color-cacau-800, #3d251c); } .ds-card-add:active { transform: scale(0.95); } .ds-card-add:focus-visible { outline: 2px solid var(--color-dourado, #b8893b); outline-offset: 2px; }"
+    },
+    {
+      "name": "Seletor − qtd +",
+      "kind": "custom",
+      "refersTo": "cart-stepper",
+      "description": "O botão Adicionar vira este seletor ligado ao carrinho; botões de 44px.",
+      "html": "<div class='ds-stepper' role='group' aria-label='Quantidade'><button class='ds-stepper-menos' aria-label='Tirar uma unidade'><svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2'><path stroke-linecap='round' d='M5 12h14'/></svg></button><span class='ds-stepper-qtd'>2</span><button class='ds-stepper-mais' aria-label='Adicionar mais uma unidade'><svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2'><path stroke-linecap='round' d='M12 5v14M5 12h14'/></svg></button></div>",
+      "css": ".ds-stepper { display: inline-flex; align-items: center; height: 2.75rem; border-radius: 9999px; background: var(--color-cacau-100, #eee2db); } .ds-stepper button { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 9999px; cursor: pointer; transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-stepper svg { width: 1rem; height: 1rem; } .ds-stepper-menos { background: transparent; color: var(--color-cacau-900, #2a1912); } .ds-stepper-menos:hover { background: color-mix(in oklab, #dcc3b5 70%, transparent); } .ds-stepper-mais { background: var(--color-cacau-900, #2a1912); color: var(--color-creme, #fbf6f0); } .ds-stepper-mais:hover { background: var(--color-cacau-800, #3d251c); } .ds-stepper button:active { transform: scale(0.9); } .ds-stepper button:focus-visible { outline: 2px solid var(--color-dourado, #b8893b); outline-offset: 2px; } .ds-stepper-qtd { min-width: 1.375rem; text-align: center; font-family: Inter, system-ui, sans-serif; font-size: 0.9375rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-cacau-950, #1a0f0a); }"
+    },
+    {
+      "name": "Aviso",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "Confirmação de adicionar ao carrinho: caixa cacau-950 com tique dourado.",
+      "html": "<div class='ds-toast' role='status'><span class='ds-toast-icone' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4'><path stroke-linecap='round' stroke-linejoin='round' d='M5 12.5l4.5 4.5L19 7.5'/></svg></span><div class='ds-toast-texto'><p>Adicionado ao carrinho</p><p>2 × Trufa Tradicional</p></div><a class='ds-toast-acao' href='#'>Ver carrinho</a></div>",
+      "css": ".ds-toast { display: flex; align-items: center; gap: 0.75rem; width: 22rem; padding: 0.75rem 1rem 0.75rem 0.75rem; border-radius: 1rem; background: var(--color-cacau-950, #1a0f0a); color: var(--color-creme, #fbf6f0); box-shadow: 0 25px 50px -12px rgb(26 15 10 / 0.3); font-family: Inter, system-ui, sans-serif; } .ds-toast-icone { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border-radius: 9999px; background: var(--color-dourado, #b8893b); color: var(--color-cacau-950, #1a0f0a); } .ds-toast-icone svg { width: 1.25rem; height: 1.25rem; } .ds-toast-texto { flex: 1; min-width: 0; } .ds-toast-texto p { margin: 0; font-size: 0.875rem; } .ds-toast-texto p:first-child { font-weight: 500; } .ds-toast-texto p:last-child { color: var(--color-cacau-300, #c29d88); } .ds-toast-acao { flex-shrink: 0; padding: 0.25rem 0.5rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 500; color: var(--color-dourado, #b8893b); text-decoration: none; transition: color 150ms ease; } .ds-toast-acao:hover { color: var(--color-creme, #fbf6f0); } .ds-toast-acao:focus-visible { outline: 2px solid var(--color-dourado, #b8893b); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Ateliê da Marga",
+    "overview": "O site é a bancada de alguém que faz chocolate com capricho, não a vitrine de uma marca importada. Fundo creme como papel manteiga, marrons que saem direto da ganache e um fio de dourado fosco que lembra a forminha de papel das trufas. Tudo é quente: não existe cinza neutro, todo tom claro ou escuro puxa para o cacau. O clima é **aconchegante e artesanal**, com a elegância de quem cuida dos detalhes, mas sem pose de luxo.\n\nA interface é macia ao toque. Botões em pílula, cards com cantos generosos, controles redondos do tamanho do polegar. Em repouso, as superfícies são planas e separadas por bordas finas cor de cacau claro. Quando a pessoa passa o mouse, o card sobe um pouco e ganha uma sombra quente, como uma trufa tirada da caixa. O movimento faz parte da personalidade: trufas que flutuam devagar, brilhos dourados, um letreiro que corre sem pressa. É sempre lento, de pouca amplitude, e desliga por completo para quem pede menos movimento.\n\nO que o site recusa: luxo frio de marca importada (preto e dourado brilhante, distância), cara de loja de supermercado (faixas de promoção, vermelho e amarelo, preço gritando) e a aparência de template genérico de loja.",
+    "keyCharacteristics": [
+      "Paleta de uma família só: creme, escala cacau 50–950 e dourado fosco como acento.",
+      "Playfair Display nos nomes e títulos, Inter em todo o resto.",
+      "Pílulas e círculos em tudo que se toca; cantos de 1.25rem nos cards.",
+      "Plano em repouso, sombra quente tingida de cacau só como resposta ou para o que flutua.",
+      "Movimento vivo, mas suave: curva `ease-suave`, laços lentos, respeito total a `prefers-reduced-motion`.",
+      "Celular como tela principal: card vira linha compacta, filtros sobem do rodapé, barra \"Ver sacola\"."
+    ],
+    "rules": [
+      { "name": "A Regra do Cacau Sem Cinza", "body": "Nenhum neutro é cinza e nada é preto puro. Texto, bordas, fundos e sombras saem da escala cacau; o escuro máximo é cacau-950.", "section": "colors" },
+      { "name": "A Regra do Fio de Dourado", "body": "O dourado é um fio, não uma superfície. Aparece em pontos pequenos (sobretítulo, contador, foco, brilho) e no máximo num botão de destaque por tela, sobre fundo escuro.", "section": "colors" },
+      { "name": "A Regra do Dourado no Escuro", "body": "Como texto, o dourado só vai sobre cacau-800 ou mais escuro (≈5,4:1 sobre cacau-900). Sobre creme ele fica em 2,9:1, e o Ouro Velho em 4,2:1; ambos reprovam para texto pequeno. Hoje os sobretítulos das páginas internas e o \"Chocolats\" do logo usam dourado sobre fundo claro; é uma pendência conhecida, não um modelo.", "section": "colors" },
+      { "name": "A Regra da Serifa nos Nomes", "body": "Playfair só em títulos e nomes (produto, categoria, página, marca). Preço, botão, rótulo, campo e texto corrido são sempre Inter.", "section": "typography" },
+      { "name": "A Regra do Preço Tabular", "body": "Todo número que muda ou se compara (preço, quantidade, total, contadores) usa algarismos tabulares, para não pular de largura.", "section": "typography" },
+      { "name": "A Regra do Repouso Plano", "body": "Em repouso, superfícies claras não têm sombra: só borda. A sombra aparece quando algo é tocado, levantado ou paira sobre a página.", "section": "elevation" },
+      { "name": "A Regra da Pílula", "body": "Se o dedo toca, é redondo. Se guarda conteúdo, tem canto grande, mas não é pílula.", "section": "shapes" }
+    ],
+    "dos": [
+      "**Do** usar só os tokens de `globals.css` (`@theme`). Nada de hex solto nos componentes.",
+      "**Do** manter o dourado como fio: no máximo um botão dourado por tela, sempre sobre cacau-800 ou mais escuro, e pontos pequenos no resto.",
+      "**Do** usar cacau-500 ou mais escuro para qualquer texto pequeno sobre fundo claro; cacau-400 fica para ícones, marcadores de campo e números secundários.",
+      "**Do** deixar superfícies planas em repouso (borda 1px na cor borda) e reservar a sombra quente tingida de cacau para hover e elementos flutuantes.",
+      "**Do** fazer todo controle de compra (adicionar, − / +, busca) com pelo menos 44px (2.75rem) de altura.",
+      "**Do** manter o movimento lento e pequeno (laços de 3s ou mais, deslocamento de até 0.75rem) com `ease-suave`, e conferir que ele some com `prefers-reduced-motion`.",
+      "**Do** desenhar primeiro para o celular: card em linha compacta, filtros subindo do rodapé, barra \"Ver sacola\".",
+      "**Do** usar a ilustração da trufa na forminha dourada enquanto não houver fotos reais."
+    ],
+    "donts": [
+      "**Don't** usar preto puro, cinza neutro ou dourado metálico com gradiente e brilho: isso é o luxo frio de marca importada que o site recusa.",
+      "**Don't** usar vermelho e amarelo de promoção, faixas de \"oferta\" ou preço gritando como num supermercado. O nota-fruta (#c4473f) só existe na bolinha do selo.",
+      "**Don't** cair na cara de template genérico de loja: carrossel de banners, estrelas de avaliação, contador vermelho no carrinho, ícones de pacote pronto.",
+      "**Don't** usar dourado como texto sobre creme, cacau-50 ou branco (2,9:1 sobre creme).",
+      "**Don't** usar Playfair em preço, botão, rótulo ou campo.",
+      "**Don't** usar fotos de banco de imagens no lugar das fotos reais dos produtos.",
+      "**Don't** criar movimento rápido, de quique ou elástico: a curva da casa é `ease-suave`, que desacelera devagar."
+    ]
+  }
+}

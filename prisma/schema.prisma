@@ -38,7 +38,11 @@ model Product {
   priceInCents     Int      @map("price_in_cents")
   /// Peso, quantidade ou tamanho (ex.: "Caixa com 6 unidades · 90 g").
   details          String?
-  /// Caminho em /public ou URL da imagem (ex.: Supabase Storage).
+  /// Selo sobre a foto do card (ex.: "Meio amargo", "Chocolate branco"). A cor da
+  /// bolinha vem do texto: branco, leite, café, fruta, amargo/cacau (ver product-card.tsx).
+  badge            String?
+  /// Nome do arquivo no bucket "produtos" do Supabase Storage (ex.: "trufa-tradicional-1a2b3c4d5e.webp"),
+  /// enviado pelo `pnpm fotos`. Também aceita URL completa ou caminho em /public.
   image            String?
   /// Aparece em "Mais pedidos" na página inicial.
   featured         Boolean  @default(false)

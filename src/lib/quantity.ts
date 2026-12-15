@@ -1,49 +1,23 @@
 /*
- * Textos e atalhos de quantidade por categoria, usados no modal de adicionar.
- * Categorias sem entrada aqui usam "unidade(s)".
+ * Textos de quantidade e unidade por categoria, usados nos cards e nos
+ * títulos de categoria do catálogo.
  */
 
-interface UnitInfo {
-  singular: string;
-  plural: string;
-  question: string;
-}
+/** Categorias vendidas por sabor (as demais contam "opções"). */
+const FLAVOR_CATEGORIES = new Set(["trufas", "bombons"]);
 
-const UNITS: Record<string, UnitInfo> = {
-  trufas: { singular: "trufa", plural: "trufas", question: "Quantas trufas?" },
-  bombons: { singular: "bombom", plural: "bombons", question: "Quantos bombons?" },
+const PRICE_UNITS: Record<string, string> = {
+  barras: "por barra",
+  presentes: "por caixa",
 };
 
-const DEFAULT_UNIT: UnitInfo = {
-  singular: "unidade",
-  plural: "unidades",
-  question: "Quantas unidades?",
-};
-
-export function unitInfo(category: string): UnitInfo {
-  return Object.hasOwn(UNITS, category) ? UNITS[category] : DEFAULT_UNIT;
+/** Texto abaixo do preço no card: "por unidade", "por barra", "por caixa". */
+export function priceUnitLabel(category: string) {
+  return Object.hasOwn(PRICE_UNITS, category) ? PRICE_UNITS[category] : "por unidade";
 }
 
-/** "6 trufas", "1 bombom", "2 unidades". */
-export function formatUnits(category: string, quantity: number) {
-  const unit = unitInfo(category);
-  return `${quantity} ${quantity === 1 ? unit.singular : unit.plural}`;
-}
-
-export interface QuantityPreset {
-  quantity: number;
-  hint?: string;
-}
-
-/** Atalhos do modal: dúzias para trufas e bombons; poucas unidades para o resto. */
-export function quantityPresets(category: string): QuantityPreset[] {
-  if (Object.hasOwn(UNITS, category)) {
-    return [
-      { quantity: 1, hint: "unidade" },
-      { quantity: 6, hint: "meia dúzia" },
-      { quantity: 12, hint: "1 dúzia" },
-      { quantity: 24, hint: "2 dúzias" },
-    ];
-  }
-  return [{ quantity: 1 }, { quantity: 2 }, { quantity: 3 }, { quantity: 4 }];
+/** "4 sabores" (trufas, bombons) ou "2 opções" (demais categorias). */
+export function formatVariety(category: string, count: number) {
+  const [one, many] = FLAVOR_CATEGORIES.has(category) ? ["sabor", "sabores"] : ["opção", "opções"];
+  return `${count} ${count === 1 ? one : many}`;
 }

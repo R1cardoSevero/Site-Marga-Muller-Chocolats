@@ -20,6 +20,8 @@ interface SeedProduct {
   description: string;
   priceInCents: number;
   details?: string;
+  /** Selo sobre a foto do card (ex.: "Meio amargo"). */
+  badge?: string;
   featured?: boolean;
   available: boolean;
 }
@@ -57,6 +59,7 @@ export const products: SeedProduct[] = [
       "Nossa trufa clássica: ganache aveludada de chocolate meio amargo, coberta com chocolate e finalizada com cacau em pó.",
     priceInCents: 650,
     details: "1 unidade · 20 g",
+    badge: "Meio amargo",
     featured: true,
     available: true,
   },
@@ -69,6 +72,7 @@ export const products: SeedProduct[] = [
       "O equilíbrio entre a doçura do chocolate branco e a acidez do maracujá, envolta em chocolate ao leite.",
     priceInCents: 700,
     details: "1 unidade · 20 g",
+    badge: "Chocolate branco",
     featured: true,
     available: true,
   },
@@ -81,6 +85,7 @@ export const products: SeedProduct[] = [
       "Ganache de chocolate meio amargo infusionada com café especial, para quem ama um sabor intenso.",
     priceInCents: 700,
     details: "1 unidade · 20 g",
+    badge: "Café especial",
     available: true,
   },
   {
@@ -92,6 +97,7 @@ export const products: SeedProduct[] = [
       "Chocolate ao leite com pasta de avelã tostada, coberta com pedacinhos crocantes de avelã.",
     priceInCents: 750,
     details: "1 unidade · 20 g",
+    badge: "Ao leite",
     featured: true,
     available: true,
   },
@@ -104,6 +110,7 @@ export const products: SeedProduct[] = [
       "Morango fresco envolvido em ganache de chocolate branco e casquinha de chocolate ao leite.",
     priceInCents: 900,
     details: "1 unidade · 30 g",
+    badge: "Fruta fresca",
     available: true,
   },
   {
@@ -115,6 +122,7 @@ export const products: SeedProduct[] = [
       "Casquinha de chocolate meio amargo com recheio de caramelo cremoso e um toque de flor de sal.",
     priceInCents: 850,
     details: "1 unidade · 25 g",
+    badge: "Flor de sal",
     available: true,
   },
   {
@@ -126,6 +134,7 @@ export const products: SeedProduct[] = [
       "Chocolate 70% cacau de sabor intenso e notas frutadas, ideal para quem prefere menos açúcar.",
     priceInCents: 2400,
     details: "100 g",
+    badge: "70% cacau",
     available: true,
   },
   {
@@ -137,6 +146,7 @@ export const products: SeedProduct[] = [
       "Chocolate ao leite cremoso com amêndoas inteiras tostadas na medida certa.",
     priceInCents: 2600,
     details: "100 g",
+    badge: "Ao leite",
     available: true,
   },
   {
@@ -148,6 +158,7 @@ export const products: SeedProduct[] = [
       "Uma seleção com 6 trufas sortidas para conhecer nossos sabores. Embalagem pronta para presente.",
     priceInCents: 3900,
     details: "Caixa com 6 unidades · 120 g",
+    badge: "6 sabores",
     featured: true,
     available: true,
   },
@@ -160,6 +171,7 @@ export const products: SeedProduct[] = [
       "12 trufas sortidas em caixa especial com laço, perfeita para datas comemorativas.",
     priceInCents: 7400,
     details: "Caixa com 12 unidades · 240 g",
+    badge: "12 trufas",
     available: true,
   },
 ];

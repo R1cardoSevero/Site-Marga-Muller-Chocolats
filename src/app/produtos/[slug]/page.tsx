@@ -52,7 +52,7 @@ export default async function ProductPage({ params }: PageProps<"/produtos/[slug
               <>
                 <li aria-hidden>/</li>
                 <li>
-                  <Link href={`/produtos#${category.slug}`} className="hover:text-cacau-900">
+                  <Link href={`/produtos?categoria=${category.slug}`} className="hover:text-cacau-900">
                     {category.name}
                   </Link>
                 </li>
@@ -66,7 +66,7 @@ export default async function ProductPage({ params }: PageProps<"/produtos/[slug
         </nav>
 
         <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-16">
-          <ProductImage product={product} morph priority sizes="(min-width: 768px) 50vw, 100vw" />
+          <ProductImage product={product} morph preload sizes="(min-width: 768px) 50vw, 100vw" />
 
           <div className="flex flex-col">
             {category && (

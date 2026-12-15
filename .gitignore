@@ -43,3 +43,6 @@ next-env.d.ts
 
 # prisma (gerado por `prisma generate`)
 /src/generated/prisma
+
+# fotos originais dos produtos (enviadas ao Supabase Storage pelo `pnpm fotos`)
+/fotos/

@@ -1,5 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { resolveProductImage } from "@/lib/storage";
 import type { Category, Product } from "@/types/product";
 
 /*
@@ -41,17 +42,19 @@ export async function getProducts(): Promise<Product[]> {
       description: true,
       priceInCents: true,
       details: true,
+      badge: true,
       image: true,
       featured: true,
       category: { select: { slug: true } },
     },
   });
 
-  return rows.map(({ category, details, image, ...product }) => ({
+  return rows.map(({ category, details, badge, image, ...product }) => ({
     ...product,
     category: category.slug,
     details: details ?? undefined,
-    image: image ?? undefined,
+    badge: badge?.trim() || undefined,
+    image: resolveProductImage(image),
   }));
 }
 

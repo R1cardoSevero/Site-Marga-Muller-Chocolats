@@ -11,6 +11,7 @@ export function Toaster() {
   return (
     <div
       role="status"
+      data-toaster
       className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center p-4 sm:justify-end sm:p-6"
     >
       {toast && (
