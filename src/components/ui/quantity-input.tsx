@@ -61,7 +61,7 @@ export function QuantityInput({
         </svg>
       </button>
       <span
-        className="flex h-full min-w-5.5 items-center justify-center overflow-hidden text-[0.9375rem] font-bold tabular-nums text-cacau-950"
+        className="flex h-full min-w-5.5 items-center justify-center overflow-hidden text-base font-bold tabular-nums text-cacau-950"
         aria-live="polite"
       >
         <span ref={numberRef} className="inline-block">

@@ -9,7 +9,7 @@ export function Logo() {
   return (
     <Link href="/" className="flex flex-col leading-none" aria-label={`${siteConfig.name} — início`}>
       <span className="font-display text-xl text-cacau-950 sm:text-2xl">Marga Muller</span>
-      <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.35em] text-dourado">
+      <span className="mt-1 text-xs font-medium uppercase tracking-[0.3em] text-cacau-600">
         Chocolats
       </span>
     </Link>
@@ -22,6 +22,7 @@ export function Header() {
     <header
       id="topo"
       tabIndex={-1}
+      data-acumula="teto"
       className="cabecalho-rolagem sticky top-0 z-40 border-b border-borda bg-creme/90 outline-none backdrop-blur"
     >
       <Container className="relative flex h-16 items-center justify-between gap-6 sm:h-20">
@@ -33,7 +34,8 @@ export function Header() {
               <li key={item.href}>
                 <NavLink
                   href={item.href}
-                  className="text-sm text-cacau-600 transition-colors hover:text-cacau-950"
+                  className="rounded-sm text-sm text-cacau-600 underline decoration-transparent decoration-2 underline-offset-[0.6rem] transition-colors hover:text-cacau-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dourado aria-[current=page]:text-cacau-950 aria-[current=page]:decoration-dourado"
+                  activeClassName=""
                 >
                   {item.label}
                 </NavLink>

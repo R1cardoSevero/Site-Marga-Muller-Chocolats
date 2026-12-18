@@ -28,7 +28,7 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls="menu-mobile"
         aria-label={open ? "Fechar menu" : "Abrir menu"}
-        className="flex size-10 items-center justify-center rounded-full text-cacau-900 transition-colors hover:bg-cacau-100"
+        className="flex size-11 items-center justify-center rounded-full text-cacau-900 transition-colors hover:bg-cacau-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dourado"
       >
         {/* Três linhas que viram um X */}
         <span aria-hidden className="relative block h-3.5 w-5">
@@ -59,8 +59,8 @@ export function MobileNav() {
               <NavLink
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-lg px-3 py-3 text-cacau-700 hover:bg-cacau-100"
-                activeClassName="font-semibold text-cacau-950"
+                className="block rounded-lg px-3 py-3 text-cacau-700 hover:bg-cacau-100 aria-[current=page]:bg-cacau-100 aria-[current=page]:font-semibold aria-[current=page]:text-cacau-950"
+                activeClassName=""
               >
                 {item.label}
               </NavLink>

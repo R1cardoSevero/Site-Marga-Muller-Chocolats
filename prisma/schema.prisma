@@ -44,7 +44,7 @@ model Product {
   /// Nome do arquivo no bucket "produtos" do Supabase Storage (ex.: "trufa-tradicional-1a2b3c4d5e.webp"),
   /// enviado pelo `pnpm fotos`. Também aceita URL completa ou caminho em /public.
   image            String?
-  /// Aparece em "Mais pedidos" na página inicial.
+  /// Aparece em "Escolhas da Marga" na página inicial.
   featured         Boolean  @default(false)
   /// Produtos indisponíveis não aparecem no site.
   available        Boolean  @default(true)
@@ -52,9 +52,53 @@ model Product {
   position         Int      @default(0)
   categoryId       Int      @map("category_id")
   category         Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  /// Datas comemorativas em que o produto aparece na seção especial.
+  seasons          SeasonProduct[]
   createdAt        DateTime @default(now()) @map("created_at")
   updatedAt        DateTime @default(now()) @updatedAt @map("updated_at")
 
   @@index([categoryId])
   @@map("products")
+}
+
+/// Datas comemorativas (Páscoa, Natal...). Nome, enfeites e textos padrão ficam em
+/// src/config/seasons.ts; aqui ficam o agendamento, os textos editados no painel e os
+/// produtos da seção especial. A linha é criada quando a data é salva pela primeira vez.
+model Season {
+  /// Igual ao slug em src/config/seasons.ts (ex.: "natal").
+  slug        String          @id
+  /// Agendamento: a data liga sozinha de startsAt até endsAt (horário de Brasília).
+  startsAt    DateTime?       @map("starts_at")
+  endsAt      DateTime?       @map("ends_at")
+  /// Título e texto da seção especial. Vazio = texto padrão da data.
+  title       String?
+  description String?
+  products    SeasonProduct[]
+  updatedAt   DateTime        @default(now()) @updatedAt @map("updated_at")
+
+  @@map("seasons")
+}
+
+/// Produtos escolhidos para a seção especial de cada data.
+model SeasonProduct {
+  seasonSlug String  @map("season_slug")
+  productId  Int     @map("product_id")
+  /// Ordem na seção (menor aparece primeiro).
+  position   Int     @default(0)
+  season     Season  @relation(fields: [seasonSlug], references: [slug], onDelete: Cascade)
+  product    Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([seasonSlug, productId])
+  @@index([productId])
+  @@map("season_products")
+}
+
+/// Configurações gerais da loja. Uma linha só (id = 1).
+model StoreSettings {
+  id           Int      @id @default(1)
+  /// Data ligada à mão no painel. Vale mais que o agendamento. Nulo = segue a agenda.
+  manualSeason String?  @map("manual_season")
+  updatedAt    DateTime @default(now()) @updatedAt @map("updated_at")
+
+  @@map("store_settings")
 }

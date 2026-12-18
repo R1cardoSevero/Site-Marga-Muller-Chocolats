@@ -11,7 +11,8 @@ import type { Product } from "@/types/product";
  * remove o item e o botão volta. No celular é só o círculo com "+"; a partir
  * de sm mostra "Adicionar".
  *
- * Fica por cima do link que cobre o card (relative z-10, ver ProductCard).
+ * Fica por cima do link que cobre o card (relative z-10, ver ProductCard). Em
+ * card estreito (container < 18rem) ocupa a largura toda.
  */
 export function CartStepper({ product }: { product: Pick<Product, "slug" | "name" | "priceInCents"> }) {
   const { items } = useCart();
@@ -45,7 +46,7 @@ export function CartStepper({ product }: { product: Pick<Product, "slug" | "name
         type="button"
         onClick={increase}
         aria-label={`Adicionar ${product.name} ao carrinho`}
-        className="relative z-10 inline-flex size-11 shrink-0 items-center justify-center gap-2 rounded-full bg-cacau-900 text-sm font-semibold text-creme transition duration-200 ease-suave hover:bg-cacau-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dourado active:scale-95 sm:w-auto sm:pl-3.5 sm:pr-4.5"
+        className="relative z-10 inline-flex size-11 shrink-0 items-center justify-center gap-2 rounded-full bg-cacau-900 text-sm font-semibold text-creme transition duration-200 ease-suave hover:bg-cacau-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dourado active:scale-95 sm:w-auto sm:pl-3.5 sm:pr-4.5 sm:@max-2xs:w-full"
       >
         <PlusIcon className="size-4.5 sm:size-4" />
         <span aria-hidden className="hidden sm:inline">
@@ -56,7 +57,7 @@ export function CartStepper({ product }: { product: Pick<Product, "slug" | "name
   }
 
   return (
-    <div className="relative z-10 inline-flex h-11 shrink-0 animate-brotar items-center rounded-full bg-cacau-100">
+    <div className="relative z-10 inline-flex h-11 shrink-0 animate-brotar items-center rounded-full bg-cacau-100 sm:@max-2xs:w-full sm:@max-2xs:justify-between">
       <button
         type="button"
         onClick={decrease}
@@ -67,7 +68,7 @@ export function CartStepper({ product }: { product: Pick<Product, "slug" | "name
           <path strokeLinecap="round" d="M5 12h14" />
         </svg>
       </button>
-      <span aria-live="polite" className="min-w-5.5 text-center text-[0.9375rem] font-bold tabular-nums text-cacau-950">
+      <span aria-live="polite" className="min-w-5.5 text-center text-base font-bold tabular-nums text-cacau-950">
         <span className="sr-only">No carrinho: </span>
         {quantity}
       </span>

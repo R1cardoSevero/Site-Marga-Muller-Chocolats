@@ -194,7 +194,7 @@ Uma paleta quente de uma família só: creme de fundo, cacau do mais claro ao qu
 - **Ganache Amarga** (cacau-950): o escuro mais profundo. Fundo do topo da página inicial e do rodapé, avisos, nomes de produto e títulos sobre fundo claro, preços.
 
 ### Secondary
-- **Forminha Dourada** (dourado): o acento. Botão de destaque no topo escuro, sobretítulos ("Chocolates artesanais"), contador do carrinho, contador de filtros, brilhos decorativos, ícone de confirmação do aviso, contorno de foco de todos os controles. Ao passar o mouse sobre o botão de destaque, vira **Ouro Velho** (dourado-escuro) com texto creme.
+- **Forminha Dourada** (dourado): o acento. Botão de destaque no topo escuro, "Chocolats" do logo no rodapé, sublinhado do link ativo do menu, pontos do letreiro, contador do carrinho, contador de filtros, brilhos decorativos, ícone de confirmação do aviso, contorno de foco de todos os controles. Ao passar o mouse sobre o botão de destaque, vira **Ouro Velho** (dourado-escuro) com texto creme.
 
 ### Tertiary
 - **Notas de Sabor** (nota-amargo, nota-cafe, nota-leite, nota-branco, nota-fruta): só existem como a bolinha de 8px dentro do selo do card. A cor vem do texto do selo (amargo/cacau, café, leite, branco, frutas); qualquer outro texto usa o dourado.
@@ -204,22 +204,22 @@ Uma paleta quente de uma família só: creme de fundo, cacau do mais claro ao qu
 - **Cacau em Pó** (cacau-50): faixa do cabeçalho das páginas internas (Sobre, Contato, Produtos).
 - **Leite com Cacau** (cacau-100 e cacau-200): fundo do seletor − qtd +, da foto vazia, do bloco de presentes; hover de botões fantasma e itens de menu; trilho do interruptor desligado; divisória tracejada do card.
 - **Borda** (borda): a linha fina que separa cards, campos, cabeçalho e seções em repouso.
-- **Branco** (branco): superfície dos cards, campos e da seção "Mais pedidos", um degrau acima do creme.
+- **Branco** (branco): superfície dos cards, campos e das seções "Como funciona" e "Quem faz cada trufa", um degrau acima do creme.
 - **Texto** (cacau-900 no corpo, cacau-700 em textos longos, cacau-600 em descrições, cacau-500 em legendas): toda a hierarquia de texto vive na escala cacau.
 
 ### Named Rules
 **A Regra do Cacau Sem Cinza.** Nenhum neutro é cinza e nada é preto puro. Texto, bordas, fundos e sombras saem da escala cacau; o escuro máximo é cacau-950.
 
-**A Regra do Fio de Dourado.** O dourado é um fio, não uma superfície. Aparece em pontos pequenos (sobretítulo, contador, foco, brilho) e no máximo num botão de destaque por tela, sobre fundo escuro.
+**A Regra do Fio de Dourado.** O dourado é um fio, não uma superfície. Aparece em pontos pequenos (sublinhado do menu, contador, foco, brilho) e no máximo num botão de destaque por tela, sobre fundo escuro.
 
-**A Regra do Dourado no Escuro.** Como texto, o dourado só vai sobre cacau-800 ou mais escuro (≈5,4:1 sobre cacau-900). Sobre creme ele fica em 2,9:1, e o Ouro Velho em 4,2:1; ambos reprovam para texto pequeno. Hoje os sobretítulos das páginas internas e o "Chocolats" do logo usam dourado sobre fundo claro; é uma pendência conhecida, não um modelo.
+**A Regra do Dourado no Escuro.** Como texto, o dourado só vai sobre cacau-800 ou mais escuro (≈5,4:1 sobre cacau-900). Sobre creme ele fica em 2,9:1, e o Ouro Velho em 4,2:1; ambos reprovam para texto pequeno. No cabeçalho claro, o "Chocolats" do logo é cacau-600; o dourado fica para o rodapé escuro.
 
 ## Typography
 
 **Display Font:** Playfair Display (com Georgia, serif)
 **Body Font:** Inter (com system-ui, sans-serif)
 
-**Character:** Uma serifa de alto contraste, com cara de rótulo escrito com capricho, para os nomes das coisas; uma sem serifa neutra e legível para tudo que se lê de passagem ou se usa. As fontes são carregadas pelo `next/font` em `layout.tsx` e expostas como `font-display` e `font-sans`.
+**Character:** Uma serifa de alto contraste, com cara de rótulo escrito com capricho, para os nomes das coisas; uma sem serifa neutra e legível para tudo que se lê de passagem ou se usa. As fontes são carregadas pelo `next/font/google` em `src/app/layout.tsx` e expostas como `font-display` e `font-sans`.
 
 ### Hierarchy
 - **Display** (400, 2.25rem no celular → 3rem → 3.75rem no computador, entrelinha 1.25): só o título do topo da página inicial.
@@ -227,7 +227,7 @@ Uma paleta quente de uma família só: creme de fundo, cacau do mais claro ao qu
 - **Title** (500, 1.0625rem no celular → 1.3125rem, entrelinha 1.25): nome do produto no card. Os cards de categoria usam 1.25rem com peso 400.
 - **Body** (400, 1rem, entrelinha 1.5): texto padrão. Textos longos (descrição do produto, Sobre) usam entrelinha 1.625 e no máximo ≈42rem de largura; o texto do topo da página inicial fica em ≈28rem.
 - **Body small** (400, 0.875rem, entrelinha 1.43): descrições de card (0.8125rem no celular), navegação, filtros, links de apoio.
-- **Label** (500, 0.75rem, espaçamento 0.3em, MAIÚSCULAS): sobretítulos e letreiro. Legendas de filtro usam 11px, peso 600, 0.2em; o "Chocolats" do logo usa 10px e 0.35em.
+- **Label** (500, 0.75rem, espaçamento 0.3em, MAIÚSCULAS): letreiro e o "Chocolats" do logo. Legendas de filtro usam 11px, peso 600, 0.2em. Não há sobretítulo acima de títulos: o título fala sozinho.
 - **Price** (700, 1rem no celular → 1.1875rem, algarismos tabulares): preço no card. Na página do produto, 1.5rem e peso 600.
 
 ### Named Rules
@@ -239,7 +239,7 @@ Uma paleta quente de uma família só: creme de fundo, cacau do mais claro ao qu
 
 O conteúdo vive num contêiner central de no máximo 72rem (1152px), com margens laterais de 1rem no celular, 1.5rem a partir de 640px e 2rem a partir de 1024px. O cabeçalho é fixo no topo, com 4rem de altura no celular e 5rem a partir de 640px, e ganha uma sombra quente conforme a página rola (só CSS, via `animation-timeline: scroll()`).
 
-As seções da página inicial se alternam entre creme e branco, separadas por uma borda fina, com 5rem de respiro vertical. O topo e o rodapé são blocos escuros (cacau-950) que emolduram a página; o letreiro (cacau-900) faz a ponte entre o topo e o conteúdo.
+As seções da página inicial se alternam entre creme e branco, separadas por uma borda fina, com 5rem de respiro vertical (3.5rem no celular). Ordem: topo, letreiro, "Escolhas da Marga" (destaques logo no começo, para o primeiro produto aparecer cedo no celular), "Como funciona" (três passos numerados ligados por uma linha tracejada), "O que sai do ateliê" (categorias em lista de cardápio, com miniatura e divisória tracejada), "Quem faz cada trufa" (lugar da foto da Marga) e o bloco de presentes, que termina com a porta para eventos e empresas. O topo e o rodapé são blocos escuros (cacau-950) que emolduram a página; o letreiro (cacau-900) faz a ponte entre o topo e o conteúdo.
 
 Grades de produto: uma coluna no celular (cards em linha compacta, 0.75rem entre eles), duas a partir de 640px (1.5rem) e quatro (página inicial) ou três (catálogo, ao lado da coluna de filtros de 15rem) a partir de 1024px. No catálogo, os filtros ficam numa coluna fixa no computador e num modal que sobe do rodapé no celular e no tablet. A barra de ordenação e o total ficam presos abaixo do cabeçalho no celular.
 
@@ -306,14 +306,19 @@ Macios, de peso médio, com resposta física.
 ### Card de Trufa (assinatura)
 O card de produto segue o design "Cards de Trufas" aprovado no canvas do claude.ai. A partir de 640px é vertical: foto quadrada com selo (pílula branca, bolinha da nota de sabor, texto 12px em 600), nome em Playfair, descrição curta, divisória tracejada, preço tabular com "por unidade" embaixo e o botão "Adicionar". No celular vira uma linha compacta: foto de 6.5rem à esquerda, sem selo, e o "+" redondo. O link do nome cobre o card inteiro; o botão fica por cima. No hover, a foto cresce 5% em 700ms e a ilustração de trufa sobe e gira de leve.
 
+Em card estreito (o card é um container; abaixo de 18rem, como na grade de 4 colunas da home e de 3 do catálogo), preço e botão se empilham e o botão ocupa a largura toda, para nada quebrar de linha nem o card mudar de altura ao adicionar.
+
 O botão "Adicionar" (Ganache, 2.75rem) vira o seletor − qtd + (pílula cacau-100 com "−" claro e "+" Ganache) já no primeiro toque, e uma bolinha voa até a sacola. O carrinho reaproveita o mesmo card, com o seletor de quantidade e a lixeira no canto.
 
 ### Avisos e barra da sacola
 - **Aviso:** caixa cacau-950 de 1rem de canto, com um círculo dourado onde o tique se desenha. Entra subindo e crescendo de 96% para 100% em 450ms e sai em 200ms.
 - **Barra "Ver sacola" (celular):** pílula Ganache de 3.5rem no rodapé com ícone, número de itens e subtotal tabular. Aparece quando o carrinho muda e some depois de 7 segundos.
 
+### Fotos (quando chegarem as reais)
+Uma linguagem só: até haver fotos reais de todos os produtos, todos usam a ilustração da trufa (fotos de banco ou de teste misturadas com o desenho confundem quem compra). As fotos reais seguem a mesma direção: fundo creme ou madeira clara, luz quente e lateral (de janela), poucas peças por foto e de perto, a forminha de papel aparecendo, mãos da Marga quando fizer sentido. Enquadramento quadrado, com o produto no centro e respiro em volta, para caber no card. Nada de fundo preto, brilho metálico ou cenário de estúdio frio. A foto da Marga vai no lugar reservado em "Quem faz cada trufa" (home) e na página Sobre.
+
 ### Movimento decorativo
-Trufas que flutuam 0.75rem em ciclos de 6.5 a 8.5s, brilho dourado que pulsa a cada 6s, faíscas que cintilam a cada 3s, letreiro que leva 45s para dar a volta (e pausa no hover), conteúdo que surge ao rolar (sobe 1.5rem em 800ms, com atraso escalonado de 70 a 120ms) e troca de página com a foto do produto "crescendo" do card. Tudo usa `ease-suave` (`cubic-bezier(0.22, 1, 0.36, 1)`) e é desligado pela regra global de `prefers-reduced-motion`.
+Trufas que flutuam 0.75rem em ciclos de 6.5 a 8.5s, brilho dourado que pulsa a cada 6s, faíscas que cintilam a cada 3s, letreiro que leva 45s para dar a volta (e pausa no hover e ao tocar), conteúdo que surge ao rolar (sobe 1.5rem em 800ms, com atraso escalonado de 70 a 120ms) e troca de página com a foto do produto "crescendo" do card. Tudo usa `ease-suave` (`cubic-bezier(0.22, 1, 0.36, 1)`) e é desligado pela regra global de `prefers-reduced-motion`.
 
 ## Do's and Don'ts
 
@@ -326,6 +331,7 @@ Trufas que flutuam 0.75rem em ciclos de 6.5 a 8.5s, brilho dourado que pulsa a c
 - **Do** manter o movimento lento e pequeno (laços de 3s ou mais, deslocamento de até 0.75rem) com `ease-suave`, e conferir que ele some com `prefers-reduced-motion`.
 - **Do** desenhar primeiro para o celular: card em linha compacta, filtros subindo do rodapé, barra "Ver sacola".
 - **Do** usar a ilustração da trufa na forminha dourada enquanto não houver fotos reais.
+- **Do** desenhar ícones em SVG (`src/components/ui/icons.tsx`), nunca caracteres como "→" ou "✦".
 
 ### Don't:
 - **Don't** usar preto puro, cinza neutro ou dourado metálico com gradiente e brilho: isso é o luxo frio de marca importada que o site recusa.

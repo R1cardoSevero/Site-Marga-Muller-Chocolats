@@ -31,6 +31,13 @@
   --color-nota-branco: #e2ae2a;
   --color-nota-fruta: #c4473f;
 
+  /* Bichinhos das datas comemorativas (src/components/season/characters) */
+  --color-pele: #f3c9a8;
+  --color-rosado: #ec9a9a;
+  --color-neve: #ffffff;
+  --color-neve-sombra: #c3d1de;
+  --color-laranja: #e9873f;
+
   /* Movimento: ease-suave e animate-* viram utilitários (ex.: animate-surgir) */
   --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-surgir: surgir 0.8s var(--ease-suave) both;
@@ -43,6 +50,26 @@
   --animate-toast-entra: toast-entra 0.45s var(--ease-suave) both;
   --animate-toast-sai: toast-sai 0.2s ease-in both;
   --animate-desenhar: desenhar 0.45s var(--ease-suave) 0.15s both;
+
+  /* Bichinhos das datas: atravessam o topo, piscam, acenam; o que cai pelo site. */
+  --animate-voar: voar 26s linear infinite;
+  --animate-pairar: pairar 28s linear infinite;
+  --animate-subir: subir 30s linear infinite;
+  --animate-saltar: saltar 0.72s infinite;
+  --animate-saltitar: saltitar 2.6s ease-in-out infinite;
+  --animate-acenar: acenar 4.2s ease-in-out infinite;
+  --animate-piscar: piscar 5s ease-in-out infinite;
+  --animate-bater-asas: bater-asas 0.14s ease-in-out infinite alternate;
+  --animate-fechar-asas: fechar-asas 0.3s ease-in-out infinite alternate;
+  --animate-galopar: galopar 0.42s ease-in-out infinite alternate;
+  --animate-pulsar: pulsar 1.6s ease-in-out infinite;
+  --animate-balancar: balancar 2.8s ease-in-out infinite alternate;
+  --animate-tremular: tremular 0.9s ease-in-out infinite alternate;
+  --animate-girar: girar 0.1s linear infinite alternate;
+  --animate-cair: cair 14s linear infinite;
+  --animate-subir-solto: subir-solto 16s linear infinite;
+  --animate-oscilar: oscilar 3.2s ease-in-out infinite alternate;
+  --animate-rodopiar: rodopiar 7s linear infinite;
 
   @keyframes surgir {
     from {
@@ -96,6 +123,196 @@
       translate: 0 0.5rem;
     }
   }
+  /* O bichinho começa fora, à esquerda (--voo = a largura dele), atravessa e espera fora, à direita. */
+  @keyframes voar {
+    0% {
+      translate: 0 0.75rem;
+    }
+    22% {
+      translate: calc((100% + var(--voo)) * 0.45) -0.25rem;
+    }
+    48%,
+    100% {
+      translate: calc(100% + var(--voo)) 0.5rem;
+    }
+  }
+  /* Como voar, mas para no ar duas vezes (beija-flor). */
+  @keyframes pairar {
+    0% {
+      translate: 0 0.5rem;
+    }
+    13%,
+    22% {
+      translate: calc((100% + var(--voo)) * 0.36) 0;
+    }
+    33%,
+    41% {
+      translate: calc((100% + var(--voo)) * 0.68) 0.75rem;
+    }
+    52%,
+    100% {
+      translate: calc(100% + var(--voo)) 0;
+    }
+  }
+  /* Sobe de baixo para cima, de viés (--voo-alto = a altura do bichinho). */
+  @keyframes subir {
+    0% {
+      translate: 0 0;
+    }
+    55%,
+    100% {
+      translate: 40% calc(-100% - var(--voo-alto));
+    }
+  }
+  /* Pulo: sobe freando, desce acelerando, amassa um pouco ao tocar o chão. */
+  @keyframes saltar {
+    0%,
+    100% {
+      translate: 0 0;
+      scale: 1.06 0.92;
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+    }
+    12% {
+      scale: 0.96 1.05;
+    }
+    50% {
+      translate: 0 -1.75rem;
+      scale: 1;
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3);
+    }
+  }
+  @keyframes saltitar {
+    0%,
+    60%,
+    100% {
+      translate: 0 0;
+    }
+    72% {
+      translate: 0 -0.5rem;
+    }
+    84% {
+      translate: 0 0;
+    }
+  }
+  @keyframes acenar {
+    0%,
+    52%,
+    100% {
+      rotate: 0deg;
+    }
+    60% {
+      rotate: -18deg;
+    }
+    68% {
+      rotate: 6deg;
+    }
+    76% {
+      rotate: -16deg;
+    }
+    84% {
+      rotate: 4deg;
+    }
+  }
+  @keyframes piscar {
+    0%,
+    93%,
+    100% {
+      scale: 1 1;
+    }
+    96% {
+      scale: 1 0.1;
+    }
+  }
+  @keyframes bater-asas {
+    to {
+      scale: 1 0.35;
+    }
+  }
+  @keyframes fechar-asas {
+    to {
+      scale: 0.3 1;
+    }
+  }
+  @keyframes galopar {
+    from {
+      rotate: -14deg;
+    }
+    to {
+      rotate: 16deg;
+    }
+  }
+  @keyframes pulsar {
+    0%,
+    45%,
+    100% {
+      scale: 1;
+    }
+    12% {
+      scale: 1.1;
+    }
+    26% {
+      scale: 1.02;
+    }
+    36% {
+      scale: 1.07;
+    }
+  }
+  @keyframes balancar {
+    from {
+      rotate: -6deg;
+    }
+    to {
+      rotate: 6deg;
+    }
+  }
+  @keyframes tremular {
+    from {
+      rotate: -1.5deg;
+    }
+    to {
+      rotate: 1.5deg;
+    }
+  }
+  @keyframes girar {
+    to {
+      scale: 1 0.12;
+    }
+  }
+  @keyframes cair {
+    from {
+      translate: 0 -12cqh;
+    }
+    to {
+      translate: 0 108cqh;
+    }
+  }
+  @keyframes subir-solto {
+    0% {
+      translate: 0 108cqh;
+      opacity: 0;
+    }
+    8%,
+    80% {
+      opacity: 0.9;
+    }
+    100% {
+      translate: 0 -12cqh;
+      opacity: 0;
+    }
+  }
+  @keyframes oscilar {
+    from {
+      translate: calc(var(--deriva, 1rem) * -1) 0;
+    }
+    to {
+      translate: var(--deriva, 1rem) 0;
+    }
+  }
+  @keyframes rodopiar {
+    to {
+      rotate: 1turn;
+    }
+  }
   @keyframes desenhar {
     from {
       stroke-dashoffset: 1;
@@ -110,6 +327,106 @@
 @theme inline {
   --font-sans: var(--font-inter);
   --font-display: var(--font-playfair);
+
+  /* Cores da data comemorativa no ar (ver "Datas comemorativas" abaixo):
+     fill-temporada-1, bg-temporada-claro, bg-temporada-escuro... */
+  --color-temporada-1: var(--temporada-1);
+  --color-temporada-2: var(--temporada-2);
+  --color-temporada-3: var(--temporada-3);
+  --color-temporada-4: var(--temporada-4);
+  --color-temporada-brilho: var(--temporada-brilho);
+  --color-temporada-claro: var(--temporada-claro);
+  --color-temporada-escuro: var(--temporada-escuro);
+}
+
+/* ── Datas comemorativas ─────────────────────────────────────────────────
+   O painel (/admin) liga uma data por vez; (loja)/layout.tsx põe
+   data-season="natal" em volta do site e estas variáveis trocam as cores dos
+   enfeites (src/components/season). Papéis:
+   1 a 4   cores dos enfeites (guirlanda, enfeites do topo). Funcionam no topo
+           escuro (cacau-950) e no fundo claro da seção especial.
+   brilho  o enfeite sobre a faixa escura.
+   claro   fundo da seção especial (texto cacau-700 ou mais escuro: ≥ 9:1).
+   escuro  fundo da faixa do alto, com texto creme (≥ 8:1).
+   Sem data no ar, valem as cores da casa. */
+:root {
+  --temporada-1: var(--color-cacau-400);
+  --temporada-2: var(--color-dourado);
+  --temporada-3: var(--color-cacau-300);
+  --temporada-4: var(--color-cacau-200);
+  --temporada-brilho: var(--color-dourado);
+  --temporada-claro: var(--color-cacau-50);
+  --temporada-escuro: var(--color-cacau-900);
+}
+/* Ovinhos e flores em tons pastel: lavanda, menta, manteiga e rosa. */
+[data-season="pascoa"] {
+  --temporada-1: #a98fcb;
+  --temporada-2: #8cc1a5;
+  --temporada-3: #ecd07f;
+  --temporada-4: #f0a9b6;
+  --temporada-brilho: #ecd07f;
+  --temporada-claro: #f4eef7;
+  --temporada-escuro: #4a3463;
+}
+/* Flores e laços: rosa antigo, pêssego e folha. */
+[data-season="dia-das-maes"] {
+  --temporada-1: #d0848f;
+  --temporada-2: #eeb48d;
+  --temporada-3: #86a57f;
+  --temporada-4: #c9a3cf;
+  --temporada-brilho: #eeb48d;
+  --temporada-claro: #fbeee9;
+  --temporada-escuro: #7d3442;
+}
+/* Corações: cereja, rosé e vinho. */
+[data-season="dia-dos-namorados"] {
+  --temporada-1: #c23a48;
+  --temporada-2: #e8a2a9;
+  --temporada-3: #d65a6c;
+  --temporada-4: #f2c7ca;
+  --temporada-brilho: #e8a2a9;
+  --temporada-claro: #fbedee;
+  --temporada-escuro: #661829;
+}
+/* A própria casa: calda de chocolate e dourado. */
+[data-season="dia-do-chocolate"] {
+  --temporada-1: var(--color-cacau-400);
+  --temporada-2: var(--color-dourado);
+  --temporada-3: var(--color-cacau-300);
+  --temporada-4: var(--color-cacau-600);
+  --temporada-brilho: var(--color-dourado);
+  --temporada-claro: var(--color-cacau-50);
+  --temporada-escuro: var(--color-cacau-900);
+}
+/* Gravata e café: azul-petróleo, caramelo e bege. */
+[data-season="dia-dos-pais"] {
+  --temporada-1: #4a7699;
+  --temporada-2: #c4884a;
+  --temporada-3: #d9b98f;
+  --temporada-4: #8fb0c4;
+  --temporada-brilho: #c4884a;
+  --temporada-claro: #f2eee7;
+  --temporada-escuro: #1f3a52;
+}
+/* Confete: coral, amarelo, azul-céu e verde. */
+[data-season="dia-das-criancas"] {
+  --temporada-1: #ee8466;
+  --temporada-2: #f0c24c;
+  --temporada-3: #62a9d8;
+  --temporada-4: #7cbf8c;
+  --temporada-brilho: #f0c24c;
+  --temporada-claro: #fdf3e5;
+  --temporada-escuro: #27497a;
+}
+/* Vermelho, verde-pinheiro e dourado. */
+[data-season="natal"] {
+  --temporada-1: #c8423f;
+  --temporada-2: #3f7d5a;
+  --temporada-3: #c9a24f;
+  --temporada-4: #e8d6b0;
+  --temporada-brilho: #c9a24f;
+  --temporada-claro: #f8eee7;
+  --temporada-escuro: #1d4231;
 }
 
 /* Ilustração de trufa (usada enquanto não há fotos): bg-trufa */
@@ -125,6 +442,33 @@
 body {
   background: var(--color-creme);
   color: var(--color-cacau-900);
+}
+
+/* Na camada base, para as classes do Tailwind (text-balance etc.) poderem mudar. */
+@layer base {
+  :root {
+    accent-color: var(--color-cacau-900);
+    caret-color: var(--color-cacau-900);
+  }
+
+  /* Títulos com linhas equilibradas; textos sem uma palavra sozinha na última linha. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  /* Texto selecionado na paleta da casa (em vez do azul do navegador). Fundo
+     opaco: fica legível tanto nas seções claras quanto nas escuras. */
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-dourado) 45%, var(--color-creme));
+    color: var(--color-cacau-950);
+  }
 }
 
 /* Rolagem suave para âncoras (#trufas...). O atributo data-scroll-behavior no <html>
@@ -328,6 +672,109 @@ html:has(.modal[open]) {
   30% {
     filter: blur(3px);
   }
+}
+
+/* ── Natal: neve acumulada em cima dos cards, botões, cabeçalho e rodapé ───
+   Quem recebe a neve marca data-acumula="card" | "botao" | "faixa" | "teto" (e precisa
+   estar posicionado: relative ou sticky). A neve é desenho (public/enfeites/neve-*.svg):
+   uma ponta de cada lado (a: com gotinha escorrendo; b: só arredondada) e o meio
+   repetido na largura. Quatro modelos de meio: data-neve="1".."4" (o card escolhe
+   pelo produto); cabeçalho e rodapé usam um trecho longo. Parada, sem animação;
+   não pega clique. */
+[data-season="natal"] [data-acumula]::before {
+  --s: var(--neve, 1);
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset-inline: calc(-4px * var(--s));
+  /* --neve-sobe: quanto do desenho (30 de altura) fica acima da borda. */
+  top: calc(var(--neve-sobe, -14px) * var(--s));
+  height: calc(30px * var(--s));
+  /* As pontas ocupam o padding; o meio se repete (round: sempre inteiro) no resto. */
+  padding-inline: calc(36px * var(--s));
+  background-image:
+    url("/enfeites/neve-ponta-a-esquerda.svg"), url("/enfeites/neve-ponta-b-direita.svg"),
+    url("/enfeites/neve-1.svg");
+  background-position: left top, right top, 0 0;
+  background-size:
+    auto 100%,
+    auto 100%,
+    calc(var(--neve-trecho, 240px) * var(--s)) 100%;
+  background-repeat: no-repeat, no-repeat, round no-repeat;
+  background-origin: padding-box, padding-box, content-box;
+  background-clip: padding-box, padding-box, content-box;
+  filter: drop-shadow(0 1px 1.5px rgb(26 15 10 / 0.16));
+  pointer-events: none;
+}
+[data-season="natal"] [data-neve="2"]::before {
+  background-image:
+    url("/enfeites/neve-ponta-b-esquerda.svg"), url("/enfeites/neve-ponta-a-direita.svg"),
+    url("/enfeites/neve-2.svg");
+}
+[data-season="natal"] [data-neve="3"]::before {
+  background-image:
+    url("/enfeites/neve-ponta-a-esquerda.svg"), url("/enfeites/neve-ponta-a-direita.svg"),
+    url("/enfeites/neve-3.svg");
+}
+[data-season="natal"] [data-neve="4"]::before {
+  background-image:
+    url("/enfeites/neve-ponta-b-esquerda.svg"), url("/enfeites/neve-ponta-b-direita.svg"),
+    url("/enfeites/neve-4.svg");
+}
+[data-season="natal"] [data-acumula="faixa"]::before,
+[data-season="natal"] [data-acumula="teto"]::before {
+  --neve-trecho: 720px;
+  background-image:
+    url("/enfeites/neve-ponta-a-esquerda.svg"), url("/enfeites/neve-ponta-b-direita.svg"),
+    url("/enfeites/neve-longa.svg");
+}
+[data-season="natal"] [data-acumula="card"] {
+  --neve: 0.75;
+}
+/* Botões em pílula (48 px de altura): desenho próprio (neve-botao-*.svg), feito
+   para a escala 0.7, com as pontas descendo pela curva das pontas redondas. */
+[data-season="natal"] [data-acumula="botao"] {
+  --neve: 0.7;
+}
+[data-season="natal"] [data-acumula="botao"]::before {
+  --neve-trecho: 140px;
+  top: calc(-18px * var(--s));
+  padding-inline: calc(38.29px * var(--s));
+  background-image:
+    url("/enfeites/neve-botao-ponta-a-esquerda.svg"), url("/enfeites/neve-botao-ponta-b-direita.svg"),
+    url("/enfeites/neve-botao-1.svg");
+}
+[data-season="natal"] [data-acumula="botao"][data-neve="2"]::before {
+  background-image:
+    url("/enfeites/neve-botao-ponta-b-esquerda.svg"), url("/enfeites/neve-botao-ponta-a-direita.svg"),
+    url("/enfeites/neve-botao-2.svg");
+}
+[data-season="natal"] [data-acumula="faixa"] {
+  --neve: 1.1;
+}
+/* No cabeçalho, os montinhos sobem pouco (não cobrem o texto da faixa da data)
+   e as gotas não chegam no logo. */
+[data-season="natal"] [data-acumula="teto"] {
+  --neve: 0.8;
+  --neve-sobe: -8px;
+}
+@media (width >= 40rem) {
+  [data-season="natal"] [data-acumula="card"] {
+    --neve: 1;
+  }
+}
+
+/* ── Bichinhos das datas: param fora da tela e quando a pessoa pausa ─────
+   O botão de pausar fica na faixa da data (season-motion.tsx) e guarda a
+   escolha no navegador. Pausado, o que voa e o que cai some; o resto para. */
+[data-cena][data-fora],
+[data-cena][data-fora] *,
+[data-animacoes="pausadas"] [data-cena],
+[data-animacoes="pausadas"] [data-cena] * {
+  animation-play-state: paused !important;
+}
+[data-animacoes="pausadas"] [data-solta] {
+  display: none;
 }
 
 /* ── Quem pede menos movimento no sistema não vê animações ──────────────── */

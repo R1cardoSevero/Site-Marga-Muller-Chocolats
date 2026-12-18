@@ -13,14 +13,17 @@ interface SiteConfig {
 
 /**
  * Informações gerais da marca, usadas no layout, metadados e páginas institucionais.
- * Os contatos estão vazios até termos os dados reais — o site esconde o que estiver vazio.
+ * Contato vazio não aparece no site.
  */
 export const siteConfig: SiteConfig = {
   name: "Marga Muller Chocolats",
   description:
-    "Trufas, bombons e chocolates artesanais feitos à mão com ingredientes selecionados.",
+    "Trufas, mini trufas e docinhos gourmet por cento, feitos à mão pela Marga para festas e encomendas.",
   contact: {
-    whatsapp: "",
+    // Recebe os pedidos do carrinho (src/lib/order-message.ts) e aparece em Contato.
+    // TESTE: por enquanto é o número de quem desenvolve o site; antes de abrir a
+    // loja, trocar pelo WhatsApp de quem vende.
+    whatsapp: "5551985866147",
     instagram: "",
     email: "",
   },

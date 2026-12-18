@@ -14,11 +14,11 @@ export function Footer() {
   const { whatsapp, instagram, email } = siteConfig.contact;
 
   return (
-    <footer className="mt-auto bg-cacau-950 text-cacau-200">
+    <footer data-acumula="faixa" className="relative mt-auto bg-cacau-950 text-cacau-200">
       <Container className="grid gap-10 py-14 sm:grid-cols-3">
         <div>
           <p className="font-display text-2xl text-creme">Marga Muller</p>
-          <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.35em] text-dourado">
+          <p className="mt-1 text-xs font-medium uppercase tracking-[0.3em] text-dourado">
             Chocolats
           </p>
           <p className="mt-4 max-w-xs text-sm leading-relaxed">{siteConfig.description}</p>
@@ -61,7 +61,13 @@ export function Footer() {
                 </a>
               </li>
             )}
-            {!whatsapp && !instagram && !email && <li>Em breve</li>}
+            {!whatsapp && !instagram && !email && (
+              <li>
+                <Link href="/contato" className="hover:text-creme">
+                  Canais de contato em breve
+                </Link>
+              </li>
+            )}
           </ul>
         </div>
       </Container>

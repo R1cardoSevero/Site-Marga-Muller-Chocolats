@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { type CardProduct, ProductCard } from "@/components/product/product-card";
+import { OrderForm } from "@/components/cart/order-form";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { QuantityInput } from "@/components/ui/quantity-input";
 import {
@@ -12,6 +13,7 @@ import {
   useCart,
   useHydrated,
 } from "@/lib/cart-store";
+import { siteConfig } from "@/config/site";
 import { formatPrice } from "@/lib/format";
 
 /** Dados do catálogo por slug, para montar o card de cada item. */
@@ -124,7 +126,8 @@ export function CartView({ catalog }: { catalog: CartCatalog }) {
         </button>
       </section>
 
-      <aside className="h-fit animate-surgir rounded-[1.25rem] border border-borda bg-white p-6 [animation-delay:120ms] lg:sticky lg:top-28">
+      {/* Sem sticky: com a ficha do pedido, o resumo passa da altura da tela. */}
+      <aside className="h-fit animate-surgir rounded-[1.25rem] border border-borda bg-white p-6 [animation-delay:120ms]">
         <h2 className="font-display text-xl text-cacau-950">Resumo</h2>
         <dl className="mt-4 space-y-2 text-sm">
           <div className="flex justify-between">
@@ -134,18 +137,22 @@ export function CartView({ catalog }: { catalog: CartCatalog }) {
             <dd className="font-semibold">{formatPrice(subtotalInCents)}</dd>
           </div>
           <div className="flex justify-between text-cacau-600">
-            <dt>Entrega</dt>
-            <dd>Calculada na finalização</dd>
+            <dt>Entrega ou retirada</dt>
+            <dd>Combinada com você</dd>
           </div>
         </dl>
         <div className="mt-4 flex justify-between border-t border-dashed border-cacau-200 pt-4">
           <span className="font-semibold">Subtotal</span>
           <span className="font-semibold">{formatPrice(subtotalInCents)}</span>
         </div>
-        {/* TODO: integrar a finalização (pagamento online, WhatsApp etc.). */}
-        <Button className="mt-6 w-full" size="lg" disabled>
-          Finalizar pedido (em breve)
-        </Button>
+        {/* O pedido vai pelo WhatsApp de quem vende; sem número configurado, fica desativado. */}
+        {siteConfig.contact.whatsapp ? (
+          <OrderForm items={items} phone={siteConfig.contact.whatsapp} />
+        ) : (
+          <Button className="mt-6 w-full" size="lg" disabled>
+            Finalizar pedido (em breve)
+          </Button>
+        )}
       </aside>
     </div>
   );

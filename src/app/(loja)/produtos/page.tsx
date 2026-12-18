@@ -8,7 +8,7 @@ import { getCategories, getProducts } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Produtos",
-  description: "Trufas, bombons, barras e caixas para presente.",
+  description: "Trufas, mini trufas, docinhos gourmet e presentes.",
 };
 
 export default async function ProductsPage() {
@@ -17,7 +17,6 @@ export default async function ProductsPage() {
   return (
     <PageTransition>
       <PageHeader
-        eyebrow="Catálogo"
         title="Nossos produtos"
         description="Escolha seus favoritos e monte o seu pedido."
       />

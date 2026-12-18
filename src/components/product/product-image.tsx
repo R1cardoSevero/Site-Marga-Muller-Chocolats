@@ -6,7 +6,7 @@ import type { Product } from "@/types/product";
 
 /**
  * Foto do produto (Supabase Storage, veja src/lib/storage.ts). Produtos sem foto
- * mostram uma ilustração (desenho de trufa para trufas/bombons; um bloco de
+ * mostram uma ilustração (desenho de trufa para trufas/docinhos; um bloco de
  * chocolate para os demais).
  *
  * `preload`: carrega a foto antes das outras (use na imagem principal da página).
@@ -43,7 +43,7 @@ export function ProductImage({
         />
       ) : (
         <div aria-hidden className="absolute inset-0 flex items-center justify-center">
-          {product.category === "trufas" || product.category === "bombons" ? (
+          {product.category === "trufas" || product.category === "docinhos" ? (
             <TruffleArt
               seed={product.slug}
               className="w-[68%] transition-transform duration-500 ease-suave group-hover:-translate-y-1.5 group-hover:rotate-3"

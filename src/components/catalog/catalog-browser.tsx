@@ -211,7 +211,7 @@ function CatalogView({
               />
             )}
             {filters.destaques && (
-              <FilterChip label="Mais pedidos" onRemove={() => onChange({ destaques: false })} />
+              <FilterChip label="Escolhas da Marga" onRemove={() => onChange({ destaques: false })} />
             )}
             <button
               type="button"

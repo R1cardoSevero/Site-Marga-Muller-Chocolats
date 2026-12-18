@@ -1,10 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
-import { CartBar } from "@/components/cart/cart-bar";
-import { BackToTop } from "@/components/layout/back-to-top";
-import { Footer } from "@/components/layout/footer";
-import { Header } from "@/components/layout/header";
-import { Toaster } from "@/components/ui/toaster";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -27,6 +22,10 @@ export const metadata: Metadata = {
   // TODO: definir metadataBase quando o domínio estiver definido (necessário para imagens Open Graph).
 };
 
+/*
+ * Só o <html> e as fontes. O cabeçalho, o rodapé, o carrinho e os enfeites da
+ * data comemorativa ficam em (loja)/layout.tsx; o painel tem o seu (admin/layout.tsx).
+ */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -34,14 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${playfair.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col font-sans">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <Toaster />
-        <CartBar />
-        <BackToTop />
-      </body>
+      <body className="flex min-h-full flex-col font-sans">{children}</body>
     </html>
   );
 }

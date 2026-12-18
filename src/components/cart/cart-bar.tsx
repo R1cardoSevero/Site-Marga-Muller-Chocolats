@@ -48,7 +48,7 @@ export function CartBar() {
         if (phase === "leaving") setPhase("hidden");
       }}
       className={cn(
-        "fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex h-14 items-center justify-between gap-3 rounded-full bg-cacau-900 px-5 text-[0.9375rem] font-semibold text-creme shadow-2xl shadow-cacau-950/30 transition-colors hover:bg-cacau-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dourado sm:hidden",
+        "fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex h-14 items-center justify-between gap-3 rounded-full bg-cacau-900 px-5 text-sm font-semibold text-creme shadow-2xl shadow-cacau-950/30 transition-colors hover:bg-cacau-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dourado sm:hidden",
         phase === "leaving" ? "pointer-events-none animate-toast-sai" : "animate-toast-entra",
       )}
     >

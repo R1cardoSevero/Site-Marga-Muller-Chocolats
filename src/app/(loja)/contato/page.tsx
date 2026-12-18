@@ -27,7 +27,6 @@ export default function ContactPage() {
   return (
     <PageTransition>
       <PageHeader
-        eyebrow="Contato"
         title="Fale com a gente"
         description="Dúvidas, encomendas especiais ou pedidos para eventos? Entre em contato."
       />
@@ -49,9 +48,14 @@ export default function ContactPage() {
             ))}
           </ul>
         ) : (
-          <p className="animate-surgir text-cacau-600 [animation-delay:240ms]">
-            Nossos canais de contato estarão disponíveis em breve.
-          </p>
+          <div className="max-w-2xl animate-surgir rounded-2xl border border-borda bg-white p-6 [animation-delay:160ms] sm:p-8">
+            <h2 className="font-display text-2xl text-cacau-950">Canais de contato em breve</h2>
+            <p className="mt-3 leading-relaxed text-cacau-700">
+              WhatsApp, Instagram e e-mail aparecem aqui assim que estiverem no ar. Pedidos
+              para casamentos, festas e brindes de empresa são feitos sob encomenda e
+              combinados direto com a Marga.
+            </p>
+          </div>
         )}
       </Container>
     </PageTransition>

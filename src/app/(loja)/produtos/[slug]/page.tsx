@@ -69,12 +69,7 @@ export default async function ProductPage({ params }: PageProps<"/produtos/[slug
           <ProductImage product={product} morph preload sizes="(min-width: 768px) 50vw, 100vw" />
 
           <div className="flex flex-col">
-            {category && (
-              <p className="animate-surgir text-xs font-medium uppercase tracking-[0.3em] text-dourado">
-                {category.name}
-              </p>
-            )}
-            <h1 className="mt-2 animate-surgir font-display text-4xl text-cacau-950 [animation-delay:60ms] sm:text-5xl">
+            <h1 className="animate-surgir font-display text-4xl text-cacau-950 sm:text-5xl">
               {product.name}
             </h1>
             <p className="mt-4 animate-surgir text-2xl font-semibold text-cacau-900 [animation-delay:120ms]">

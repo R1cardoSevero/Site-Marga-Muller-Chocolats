@@ -10,10 +10,10 @@ export function CartLink() {
     <Link
       href="/carrinho"
       data-cart-icon
-      aria-label={count > 0 ? `Carrinho com ${count} itens` : "Carrinho"}
-      className="relative flex size-10 items-center justify-center rounded-full text-cacau-900 hover:bg-cacau-100"
+      aria-label={count > 0 ? `Carrinho com ${count} ${count === 1 ? "item" : "itens"}` : "Carrinho"}
+      className="relative flex size-11 items-center justify-center rounded-full text-cacau-900 transition-colors hover:bg-cacau-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dourado"
     >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="size-6">
+      <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="size-6">
         <path
           strokeLinecap="round"
           strokeLinejoin="round"

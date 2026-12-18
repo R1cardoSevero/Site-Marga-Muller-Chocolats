@@ -44,7 +44,7 @@ export function ProductCard({
   corner?: ReactNode;
 }) {
   return (
-    <article className="group relative grid h-full grid-cols-[6.5rem_minmax(0,1fr)] grid-rows-[auto_1fr_auto] gap-x-3.5 rounded-[1.125rem] border border-borda bg-white p-2.5 transition duration-300 ease-suave hover:-translate-y-1 hover:border-cacau-200 hover:shadow-xl hover:shadow-cacau-900/10 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-dourado sm:grid-cols-1 sm:rounded-[1.25rem]">
+    <article data-acumula="card" data-neve={snowModel(product.slug)} className="group @container relative grid h-full grid-cols-[6.5rem_minmax(0,1fr)] grid-rows-[auto_1fr_auto] gap-x-3.5 rounded-[1.125rem] border border-borda bg-white p-2.5 transition duration-300 ease-suave hover:-translate-y-1 hover:border-cacau-200 hover:shadow-xl hover:shadow-cacau-900/10 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-dourado sm:grid-cols-1 sm:rounded-[1.25rem]">
       <div className="relative row-span-3 self-start sm:row-span-1">
         <ProductImage
           product={product}
@@ -77,7 +77,10 @@ export function ProductCard({
         </p>
       </div>
 
-      <div className="col-start-2 row-start-3 mt-2 flex flex-wrap items-center justify-between gap-2 sm:col-start-auto sm:row-start-auto sm:mx-2 sm:mb-1.5 sm:mt-4 sm:gap-3 sm:border-t sm:border-dashed sm:border-cacau-200 sm:pt-3.5">
+      {/* Card estreito (< 18rem: grade de 4 colunas na home, 3 no catálogo): preço em
+          cima e botão na largura toda, para nada quebrar de linha nem o card mudar de
+          altura quando "Adicionar" vira − qtd +. */}
+      <div className="col-start-2 row-start-3 mt-2 flex flex-wrap items-center justify-between gap-2 sm:col-start-auto sm:row-start-auto sm:mx-2 sm:mb-1.5 sm:mt-4 sm:gap-3 sm:border-t sm:border-dashed sm:border-cacau-200 sm:pt-3.5 sm:@max-2xs:flex-col sm:@max-2xs:items-stretch">
         <p className="flex flex-col">
           <span className="text-base font-bold tabular-nums text-cacau-950 sm:text-[1.1875rem]">
             {formatPrice(product.priceInCents * (quantity ?? 1))}
@@ -91,7 +94,7 @@ export function ProductCard({
           )}
         </p>
         {/* Em tela muito estreita o seletor desce para a linha de baixo (à direita). */}
-        <div className="ml-auto flex">{stepper ?? <CartStepper product={product} />}</div>
+        <div className="ml-auto flex sm:@max-2xs:ml-0">{stepper ?? <CartStepper product={product} />}</div>
       </div>
     </article>
   );
@@ -106,4 +109,11 @@ function badgeTone(badge: string) {
   if (/fruta|morango|framboesa|maracuja|laranja|limao|cereja/.test(text)) return "bg-nota-fruta";
   if (/amargo|cacau|intenso/.test(text)) return "bg-nota-amargo";
   return "bg-dourado";
+}
+
+/** Modelo da neve acumulada do Natal (1 a 4, globals.css): sempre o mesmo para o mesmo produto. */
+function snowModel(slug: string) {
+  let hash = 0;
+  for (const char of slug) hash = (hash * 31 + char.charCodeAt(0)) | 0;
+  return (Math.abs(hash) % 4) + 1;
 }

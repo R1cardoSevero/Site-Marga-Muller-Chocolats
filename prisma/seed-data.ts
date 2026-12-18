@@ -1,8 +1,14 @@
 /*
- * Dados iniciais de EXEMPLO usados por `pnpm db:seed` para popular o banco.
- * Nomes, descrições e preços são provisórios. Depois de importados, edite
- * direto no banco (Supabase → Table Editor) ou com `pnpm db:studio`.
- * A ordem dos itens aqui vira a ordem de exibição no site.
+ * Catálogo inicial usado por `pnpm db:seed` para popular o banco.
+ *
+ * Trufas e docinhos seguem o cardápio da Marga Müller Chocolat (nov/2026):
+ * mini trufas R$ 240,00 o cento, trufas de ganache e de chocolate branco
+ * R$ 260,00 o cento, docinhos gourmet R$ 165,00 o cento. Cone casadinho,
+ * barra e os itens de Natal não estão no cardápio: preços sugeridos, a confirmar
+ * com a Marga.
+ *
+ * Depois de importados, edite direto no banco (Supabase → Table Editor) ou com
+ * `pnpm db:studio`. A ordem dos itens aqui vira a ordem de exibição no site.
  */
 
 interface SeedCategory {
@@ -20,7 +26,7 @@ interface SeedProduct {
   description: string;
   priceInCents: number;
   details?: string;
-  /** Selo sobre a foto do card (ex.: "Meio amargo"). */
+  /** Selo sobre a foto do card (ex.: "Maracujá"). */
   badge?: string;
   featured?: boolean;
   available: boolean;
@@ -30,148 +36,141 @@ export const categories: SeedCategory[] = [
   {
     slug: "trufas",
     name: "Trufas",
-    description: "Ganache cremosa envolta em chocolate nobre.",
+    description: "Trufas e mini trufas por cento, para festas e encomendas.",
   },
   {
-    slug: "bombons",
-    name: "Bombons",
-    description: "Recheios especiais em casquinhas de chocolate.",
+    slug: "docinhos",
+    name: "Docinhos gourmet",
+    description: "Docinhos de festa, vendidos por cento.",
   },
   {
-    slug: "barras",
-    name: "Barras",
-    description: "Chocolates em barra, do ao leite ao 70% cacau.",
+    slug: "chocolates",
+    name: "Cones e barras",
+    description: "Cone casadinho e barra de chocolate, por unidade.",
   },
   {
     slug: "presentes",
     name: "Presentes",
-    description: "Caixas e kits para presentear quem você ama.",
+    description: "Caixinha e medalhão de chocolate para presentear.",
   },
 ];
+
+const CENTO = "Cento · 100 unidades";
+const OUTRAS_QUANTIDADES = "Para outras quantidades, combine com a Marga pelo WhatsApp.";
+
+/** Mini trufa do cardápio: R$ 240,00 o cento. */
+function miniTrufa(slug: string, sabor: string, badge: string, featured = false): SeedProduct {
+  return {
+    slug,
+    name: `Mini trufa ${sabor}`,
+    category: "trufas",
+    shortDescription: "Cento com 100 mini trufas.",
+    description: `Mini trufas ${sabor}, feitas à mão pela Marga e vendidas por cento. Boas para festas, lembrancinhas e mesas de doces. ${OUTRAS_QUANTIDADES}`,
+    priceInCents: 24000,
+    details: CENTO,
+    badge,
+    featured,
+    available: true,
+  };
+}
+
+/** Docinho gourmet do cardápio: R$ 165,00 o cento. */
+function docinho(slug: string, name: string, plural: string, badge: string, featured = false): SeedProduct {
+  return {
+    slug,
+    name,
+    category: "docinhos",
+    shortDescription: `Cento com 100 ${plural}.`,
+    description: `${name} feito à mão pela Marga, vendido por cento, em forminhas, pronto para a mesa da festa. ${OUTRAS_QUANTIDADES}`,
+    priceInCents: 16500,
+    details: CENTO,
+    badge,
+    featured,
+    available: true,
+  };
+}
 
 export const products: SeedProduct[] = [
   {
     slug: "trufa-tradicional",
-    name: "Trufa Tradicional",
+    name: "Trufa tradicional",
     category: "trufas",
-    shortDescription: "Ganache de chocolate meio amargo.",
-    description:
-      "Nossa trufa clássica: ganache aveludada de chocolate meio amargo, coberta com chocolate e finalizada com cacau em pó.",
-    priceInCents: 650,
-    details: "1 unidade · 20 g",
-    badge: "Meio amargo",
+    shortDescription: "Cento com 100 trufas de ganache.",
+    description: `A trufa clássica da Marga: recheio de ganache, cobertura de chocolate e o fio decorado por cima. Vendida por cento, para festas, lembrancinhas e encomendas. ${OUTRAS_QUANTIDADES}`,
+    priceInCents: 26000,
+    details: CENTO,
+    badge: "Ganache",
     featured: true,
     available: true,
   },
   {
-    slug: "trufa-maracuja",
-    name: "Trufa de Maracujá",
+    slug: "trufa-chocolate-branco",
+    name: "Trufa de chocolate branco",
     category: "trufas",
-    shortDescription: "Ganache de chocolate branco com maracujá.",
-    description:
-      "O equilíbrio entre a doçura do chocolate branco e a acidez do maracujá, envolta em chocolate ao leite.",
-    priceInCents: 700,
-    details: "1 unidade · 20 g",
+    shortDescription: "Cento com 100 trufas de chocolate branco.",
+    description: `Trufa coberta de chocolate branco, com o fio decorado por cima. Vendida por cento, para festas, lembrancinhas e encomendas. ${OUTRAS_QUANTIDADES}`,
+    priceInCents: 26000,
+    details: CENTO,
     badge: "Chocolate branco",
+    available: true,
+  },
+  miniTrufa("mini-trufa-leite-condensado", "de leite condensado", "Leite condensado"),
+  miniTrufa("mini-trufa-brigadeiro", "de brigadeiro", "Brigadeiro"),
+  miniTrufa("mini-trufa-cafe", "de café", "Café"),
+  miniTrufa("mini-trufa-amendoim", "de amendoim", "Amendoim"),
+  miniTrufa("mini-trufa-maracuja", "de maracujá", "Maracujá", true),
+  miniTrufa("mini-trufa-limao", "de limão", "Limão"),
+  miniTrufa("mini-trufa-morango", "de morango", "Morango"),
+  docinho("docinho-de-coco", "Docinho de coco", "docinhos de coco", "Coco", true),
+  docinho("docinho-de-amendoim", "Docinho de amendoim", "docinhos de amendoim", "Amendoim"),
+  docinho("brigadeiro", "Brigadeiro", "brigadeiros", "Granulado"),
+  docinho("branquinho", "Branquinho", "branquinhos", "Brigadeiro branco"),
+  docinho("docinho-de-churros", "Docinho de churros", "docinhos de churros", "Doce de leite"),
+  {
+    slug: "cone-casadinho",
+    name: "Cone casadinho",
+    category: "chocolates",
+    shortDescription: "Casquinha recheada, embalada com laço.",
+    description:
+      "Cone de casquinha recheado, sabor casadinho, embalado com laço e o rótulo da Marga Müller Chocolat. Bom para lembrancinha ou para comer na hora.",
+    priceInCents: 1000,
+    details: "1 unidade",
+    badge: "Casadinho",
     featured: true,
     available: true,
   },
   {
-    slug: "trufa-cafe",
-    name: "Trufa de Café",
-    category: "trufas",
-    shortDescription: "Ganache com café especial.",
-    description:
-      "Ganache de chocolate meio amargo infusionada com café especial, para quem ama um sabor intenso.",
-    priceInCents: 700,
-    details: "1 unidade · 20 g",
-    badge: "Café especial",
+    slug: "barra-de-chocolate",
+    name: "Barra de chocolate",
+    category: "chocolates",
+    shortDescription: "Barra de chocolate feita à mão.",
+    description: "Barra de chocolate em gomos, feita à mão pela Marga e embalada para presente.",
+    priceInCents: 3000,
+    details: "1 barra",
     available: true,
   },
   {
-    slug: "trufa-avela",
-    name: "Trufa de Avelã",
-    category: "trufas",
-    shortDescription: "Ganache de chocolate ao leite com avelã.",
-    description:
-      "Chocolate ao leite com pasta de avelã tostada, coberta com pedacinhos crocantes de avelã.",
-    priceInCents: 750,
-    details: "1 unidade · 20 g",
-    badge: "Ao leite",
-    featured: true,
-    available: true,
-  },
-  {
-    slug: "bombom-morango",
-    name: "Bombom de Morango",
-    category: "bombons",
-    shortDescription: "Morango fresco com ganache.",
-    description:
-      "Morango fresco envolvido em ganache de chocolate branco e casquinha de chocolate ao leite.",
-    priceInCents: 900,
-    details: "1 unidade · 30 g",
-    badge: "Fruta fresca",
-    available: true,
-  },
-  {
-    slug: "bombom-caramelo-salgado",
-    name: "Bombom de Caramelo Salgado",
-    category: "bombons",
-    shortDescription: "Caramelo cremoso com flor de sal.",
-    description:
-      "Casquinha de chocolate meio amargo com recheio de caramelo cremoso e um toque de flor de sal.",
-    priceInCents: 850,
-    details: "1 unidade · 25 g",
-    badge: "Flor de sal",
-    available: true,
-  },
-  {
-    slug: "barra-70-cacau",
-    name: "Barra 70% Cacau",
-    category: "barras",
-    shortDescription: "Intenso, com notas frutadas.",
-    description:
-      "Chocolate 70% cacau de sabor intenso e notas frutadas, ideal para quem prefere menos açúcar.",
-    priceInCents: 2400,
-    details: "100 g",
-    badge: "70% cacau",
-    available: true,
-  },
-  {
-    slug: "barra-ao-leite-amendoas",
-    name: "Barra ao Leite com Amêndoas",
-    category: "barras",
-    shortDescription: "Chocolate ao leite com amêndoas tostadas.",
-    description:
-      "Chocolate ao leite cremoso com amêndoas inteiras tostadas na medida certa.",
-    priceInCents: 2600,
-    details: "100 g",
-    badge: "Ao leite",
-    available: true,
-  },
-  {
-    slug: "caixa-degustacao-6",
-    name: "Caixa Degustação",
+    slug: "caixa-de-natal",
+    name: "Caixa de Natal",
     category: "presentes",
-    shortDescription: "6 trufas sortidas.",
+    shortDescription: "4 trufas e 1 medalhão decorado.",
     description:
-      "Uma seleção com 6 trufas sortidas para conhecer nossos sabores. Embalagem pronta para presente.",
-    priceInCents: 3900,
-    details: "Caixa com 6 unidades · 120 g",
-    badge: "6 sabores",
-    featured: true,
+      "Caixinha de Natal com quatro trufas embrulhadas em papel vermelho e verde e um medalhão de chocolate decorado com azevinho.",
+    priceInCents: 3000,
+    details: "Caixa com 5 peças",
+    badge: "Natal",
     available: true,
   },
   {
-    slug: "caixa-presente-12",
-    name: "Caixa Presente",
+    slug: "medalhao-de-natal",
+    name: "Medalhão de Natal",
     category: "presentes",
-    shortDescription: "12 trufas sortidas em caixa especial.",
+    shortDescription: "Chocolate decorado com azevinho.",
     description:
-      "12 trufas sortidas em caixa especial com laço, perfeita para datas comemorativas.",
-    priceInCents: 7400,
-    details: "Caixa com 12 unidades · 240 g",
-    badge: "12 trufas",
+      "Medalhão de chocolate decorado com azevinho e pó dourado, embalado em saquinho com laço. Lembrancinha de Natal pronta para dar.",
+    priceInCents: 1200,
+    details: "1 unidade",
+    badge: "Natal",
     available: true,
   },
 ];

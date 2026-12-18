@@ -4,12 +4,12 @@ import type { Product } from "@/types/product";
  * Filtros e ordenação do catálogo (/produtos). Funções puras, sem React.
  *
  * Os filtros ficam na URL para o link poder ser compartilhado e o "voltar"
- * funcionar, ex.: /produtos?categoria=trufas,bombons&min=10&max=30&ordem=menor-preco
+ * funcionar, ex.: /produtos?categoria=trufas,docinhos&min=100&max=250&ordem=menor-preco
  *
  *   busca      texto no nome ou na descrição curta (sem diferenciar acentos)
  *   categoria  slugs separados por vírgula
  *   min / max  faixa de preço em reais inteiros
- *   destaques  "1" = só os mais pedidos (campo `featured`)
+ *   destaques  "1" = só as escolhas da Marga (campo `featured`)
  *   ordem      ver SORT_OPTIONS (padrão: recomendados, agrupado por categoria)
  */
 
@@ -106,7 +106,7 @@ export function filtersToSearch(filters: CatalogFilters): string {
   if (filters.precoMax !== null) params.set("max", String(filters.precoMax));
   if (filters.destaques) params.set("destaques", "1");
   if (filters.ordem !== "recomendados") params.set("ordem", filters.ordem);
-  // Vírgulas legíveis na URL (?categoria=trufas,bombons).
+  // Vírgulas legíveis na URL (?categoria=trufas,docinhos).
   return params.toString().replaceAll("%2C", ",");
 }
 

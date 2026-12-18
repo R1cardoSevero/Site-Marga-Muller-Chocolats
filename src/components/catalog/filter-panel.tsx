@@ -147,8 +147,8 @@ export function FilterPanel({
         <legend className={legendClass}>Destaques</legend>
         <label className="mt-3 flex cursor-pointer items-center justify-between gap-4">
           <span>
-            <span className="block text-sm text-cacau-900">Só os mais pedidos</span>
-            <span className="block text-xs text-cacau-500">Os favoritos dos clientes</span>
+            <span className="block text-sm text-cacau-900">Só as escolhas da Marga</span>
+            <span className="block text-xs text-cacau-500">Os que ela mais recomenda</span>
           </span>
           <input
             type="checkbox"
